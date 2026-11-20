@@ -68,6 +68,13 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   border:2px solid var(--line);border-radius:var(--radius-s);cursor:pointer;font-size:18px;line-height:1.5}
 .options.many .opt{min-height:64px;font-size:17px}
 .opt:hover{border-color:var(--sky)}
+.options .og-note{grid-column:1/-1;margin:-8px 0 4px;font-size:15px;color:var(--ink-2)}
+.options.grouped{display:block}
+.options.grouped .og{margin:0 0 20px}
+.options.grouped .og-h{margin:0 0 8px;padding-left:10px;border-left:4px solid var(--sky);font-size:15px;font-weight:700;color:var(--ink-2)}
+.options.grouped .og-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.options.grouped .opt{min-height:56px;padding:12px 16px;font-size:16px;line-height:1.5}
+.options.grouped .opt.other{border-style:dashed}
 .opt .key{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky-pale);
   font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:var(--sky-pale)}
@@ -243,6 +250,15 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .entry .err{color:var(--pink);font-weight:700;min-height:1.5em;margin:8px 0 0}
 .entry .acts{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .entry .note{font-size:13px;color:var(--ink-2);margin:16px 0 0}
+.entry-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.entry .ch{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px 22px;border:2px solid var(--line);border-radius:var(--radius-s);
+  background:var(--white);color:var(--ink);font:inherit;cursor:pointer}
+.entry .ch strong{font-size:19px;line-height:1.4}
+.entry .ch span{font-size:14px;color:var(--ink-2);line-height:1.6}
+.entry .ch:hover{border-color:var(--sky)}
+.entry .ch-yes strong{color:#B0215A}
+.entry .ch-yes[aria-expanded="true"]{border-color:var(--ink);background:var(--sky-pale)}
+.entry-fields{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .rec-note{font-size:14px;color:var(--ink-2);margin:12px 0 0}
 .rec-note.ng{color:var(--pink)}
 .staff .saved{font-size:13px;color:var(--ink-2);margin:10px 0 0;min-height:1.3em}
@@ -321,7 +337,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   .log-stats{grid-template-columns:1fr}
   .rec > summary{grid-template-columns:1fr 1fr;gap:4px 12px}
   .rec .body dl{grid-template-columns:1fr}
-  .staff .grid,.entry .grid{grid-template-columns:1fr}
+  .staff .grid,.entry .grid,.entry-choice{grid-template-columns:1fr}
+  .options.grouped .og-grid{grid-template-columns:1fr}
   .pin-box{padding:28px 22px}
 }
 </style>
@@ -369,8 +386,19 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   <section class="screen" id="s-entry" hidden>
     <form class="entry" id="entryForm" novalidate>
       <p class="q-kind deep">診断結果を表示する前に</p>
-      <h1 id="entryTitle" tabindex="-1">御社の情報をご入力ください</h1>
+      <h1 id="entryTitle" tabindex="-1">診断結果を記録して、ご案内を受け取りますか？</h1>
       <p class="lead" id="entryLead"></p>
+      <div class="entry-choice" role="group" aria-label="会社情報を入力するかどうか">
+        <button type="button" class="ch ch-yes" id="entryYes" aria-expanded="false" aria-controls="entryFields">
+          <strong>会社情報を入力して結果を見る</strong>
+          <span>結果を記録し、御社に合う提案や課題のご案内を受け取れます。入力した内容は応募フォームにも入ります（入力は1分ほど）</span>
+        </button>
+        <button type="button" class="ch ch-no" id="entrySkip">
+          <strong>入力せずに結果を見る</strong>
+          <span>何も送信されません。このまま結果を表示します</span>
+        </button>
+      </div>
+      <div class="entry-fields" id="entryFields" hidden>
       <div class="grid">
         <div><label for="enCompany">会社・団体名<span class="req" aria-label="必須">*</span></label><input id="enCompany" name="company" autocomplete="organization" required maxlength="100"></div>
         <div><label for="enPerson">ご担当者氏名<span class="req" aria-label="必須">*</span></label><input id="enPerson" name="person" autocomplete="name" required maxlength="60"></div>
@@ -386,9 +414,10 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       <p class="err" id="entryErr" role="alert"></p>
       <div class="acts">
         <button class="btn btn-primary" type="submit" id="entryOk">同意して結果を見る</button>
-        <button class="link-btn" type="button" id="entrySkip">記録しないで結果を見る</button>
+        <button class="link-btn" type="button" id="entrySkip2">やっぱり入力せずに結果を見る</button>
       </div>
       <p class="note">入力した会社名・ご連絡先は、結果画面から開く課題応募フォーム・面談申込フォームにもあらかじめ入力されます。</p>
+      </div>
       <div class="q-nav"><button class="link-btn" type="button" id="entryBack">前の質問へ戻る</button></div>
     </form>
   </section>
@@ -560,6 +589,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   // レーダー図の軸ラベル（区分名称の短縮表記）。未定義の区分は区分名称をそのまま使う
   const SHORT = {R1:"属人化・継承",R2:"書類・図面",R3:"検査・異常検知",R4:"予測・計画",R5:"問い合わせ",R6:"販促・営業",R7:"新商品・サービス",R8:"AI基盤"};
   const PROPS_FIRST = 3;               // 最初に表示する提案の件数（残りは「ほかの提案も表示する」で展開）
+  const ISSUES_MAX = 3;                // 県内で掲載されている同様の課題の表示件数
   // 会場モードが標準。HPなどに置いて来場者以外が使う場合は index.html?web で通常表示にする
   // ・ブースのPC（file:// で開く）は会場モードが標準。?web で通常表示
   // ・Webに置いた場合（http/https）は通常表示。診断記録は保存せず、事務局用のボタンも出さない
@@ -569,7 +599,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const QS = new URLSearchParams(location.search);
   const HP = document.documentElement.dataset.mode === "hp";
   const FULL = document.documentElement.dataset.mode === "full";
-  const LOCAL = !HP && (FULL || location.protocol === "file:" || QS.has("staff"));
+  const LOCAL = !HP && (FULL ? QS.has("staff") : (location.protocol === "file:" || QS.has("staff")));   // 全機能版：事務局用の記録は ?staff のときだけ
   const KIOSK = !HP && (QS.has("kiosk") || (!FULL && location.protocol === "file:" && !QS.has("web")));
   const IDLE_SEC = 120;                // 会場モードで最初に戻るまでの無操作時間（秒）
 
@@ -610,11 +640,20 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       : q.kind === "基本情報" ? "はじめに、御社について教えてください" : "";
     $("qText").textContent = q.text;
     const box = $("qOptions");
-    box.className = "options" + (q.options.length > 4 ? " many" : "");
+    const optBtn = (o, k) => `<button class="opt${o.other ? " other" : ""}" data-k="${k}" aria-pressed="${ansAt(state.i) === k}">` +
+      (q.options.length <= 9 ? `<span class="key">${k + 1}</span>` : "") + `<span>${esc(o.label)}</span></button>`;
     box.setAttribute("aria-label", q.text);
-    box.innerHTML = q.options.map((o, k) =>
-      `<button class="opt" data-k="${k}" aria-pressed="${ansAt(state.i) === k}">` +
-      (q.options.length <= 9 ? `<span class="key">${k + 1}</span>` : "") + `<span>${esc(o.label)}</span></button>`).join("");
+    if (q.options.some(o => o.group)){
+      // 選択肢が多い質問：場面ごとのグループに見出しをつけて並べる
+      const groups = [];
+      q.options.forEach((o, k) => { const g = o.group || ""; let x = groups.find(y => y.g === g); if (!x) groups.push(x = { g, items: [] }); x.items.push(optBtn(o, k)); });
+      box.className = "options grouped";
+      box.innerHTML = (q.note ? `<p class="og-note">${esc(q.note)}</p>` : "") +
+        groups.map(x => `<div class="og" role="group" aria-label="${esc(x.g)}">${x.g ? `<p class="og-h">${esc(x.g)}</p>` : ""}<div class="og-grid">${x.items.join("")}</div></div>`).join("");
+    } else {
+      box.className = "options" + (q.options.length > 4 ? " many" : "");
+      box.innerHTML = (q.note ? `<p class="og-note">${esc(q.note)}</p>` : "") + q.options.map(optBtn).join("");
+    }
     $("qHint").hidden = q.options.length > 9;
     $("backBtn").hidden = state.i === 0;
     $("qText").focus({preventScroll:true});
@@ -652,7 +691,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const EN = { company: "enCompany", person: "enPerson", dept: "enDept", jugyoin: "enJugyoin", email: "enEmail", tel: "enTel" };
   $("enJugyoin").innerHTML = `<option value="">選択してください</option>` +
     ((D.forms.kadai.jugyoinOptions) || []).map(o => `<option>${esc(o)}</option>`).join("");
-  $("entryLead").textContent = "ご入力いただくと診断結果を記録し、事務局から課題の応募やAI開発者とのマッチングについてご案内できます。記録しない場合も、結果はそのままご覧いただけます。";
+  $("entryLead").textContent = "会社名とご連絡先を入力いただくと、診断結果を事務局が記録し、御社に合うAI開発者の提案や、課題の応募・マッチングについてご案内します。入力しなくても、結果はすぐにご覧いただけます。";
   {
     const org = esc(REC.org || "事務局"), pv = REC.privacyUrl;
     $("entryPurpose").innerHTML = `ご入力いただいた会社情報と、診断の回答・結果は、${org}が記録し、課題の応募・AI開発者とのマッチング・説明会などのご案内に利用します。` +
@@ -662,8 +701,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   }
   // 会場のPCでは、前の来場者の入力が候補に出ないようにする
   if (KIOSK) for (const id of Object.values(EN)) $(id).setAttribute("autocomplete", "off");
+  function openEntryFields(open){
+    $("entryFields").hidden = !open; $("entryYes").setAttribute("aria-expanded", String(open));
+  }
   function clearEntryForm(){
-    $("entryForm").reset(); $("entryErr").textContent = "";
+    $("entryForm").reset(); $("entryErr").textContent = ""; openEntryFields(false);
     for (const el of $("entryForm").querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
   }
   function showEntry(){ $("entryErr").textContent = ""; show("s-entry"); $("entryTitle").focus({preventScroll:true}); }
@@ -677,11 +719,12 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     if (v.tel && !/^[0-9０-９+＋\-‐－ー()（）\s]{6,}$/.test(v.tel)) bad.push(["tel", "電話番号（数字とハイフンでご入力ください）"]);
     for (const [k, id] of Object.entries(EN)) $(id).setAttribute("aria-invalid", String(bad.some(b => b[0] === k)));
     if (bad.length){ $("entryErr").textContent = "次の項目をご確認ください：" + bad.map(b => b[1]).join("、"); $(EN[bad[0][0]]).focus(); return; }
-    if (!$("enConsent").checked){ $("entryErr").textContent = "記録する場合は、同意の欄にチェックを入れてください（記録しない場合は「記録しないで結果を見る」を押してください）。"; $("enConsent").focus(); return; }
+    if (!$("enConsent").checked){ $("entryErr").textContent = "記録する場合は、同意の欄にチェックを入れてください（入力せずに見る場合は「やっぱり入力せずに結果を見る」を押してください）。"; $("enConsent").focus(); return; }
     state.entry = { ...v, consent: true };
     showResult();
   });
-  $("entrySkip").addEventListener("click", () => { state.entry = null; showResult(); });
+  $("entryYes").addEventListener("click", () => { openEntryFields(true); $("enCompany").focus(); });
+  for (const id of ["entrySkip", "entrySkip2"]) $(id).addEventListener("click", () => { state.entry = null; showResult(); });
   $("entryBack").addEventListener("click", () => { state.i = total() - 1; renderQuestion(); show("s-question"); });
 
   /* ---------- 診断結果の送信（スプレッドシート） ---------- */
@@ -755,6 +798,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     };
     const tie = TIE_ORDER.flatMap(pref);
     const rank = ids.slice().sort((a, b) => (norm[b] - norm[a]) || (rankOf(tie, a) - rankOf(tie, b)));
+    // 「その他」「わからない」ばかりで配点がないときは、AI活用の進め方の整理（R8）から考える
+    if (!(norm[rank[0]] > 0) && ids.includes("R8")) return { norm, main: "R8", sub: null };
     return { norm, main: rank[0], sub: norm[rank[1]] > 0 ? rank[1] : null };
   }
   const TIE_ORDER = QIDX.filter(qi => D.questions[qi].tie).sort((a, b) => D.questions[a].tie - D.questions[b].tie);
@@ -954,7 +999,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     const fitRank = x => x.r[0] === main ? 0 : x.r.includes(main) ? 1 : x.r[0] === sub ? 2 : 3;
     const rel = (x) => (P && P.related[x.id]) || 0;
     const issues = D.issues.filter(x => x.r.some(r => targets.includes(r)) || rel(x))
-      .sort((a, b) => (rel(b) - rel(a)) || (fitRank(a) - fitRank(b)) || (b.open - a.open));
+      .sort((a, b) => (rel(b) - rel(a)) || (fitRank(a) - fitRank(b)) || (b.open - a.open))
+      .slice(0, ISSUES_MAX);
     $("rIssues").innerHTML = issues.length ? issues.map(x => `
       <li class="item">
         <span class="no">${esc(x.id)}</span>
@@ -976,6 +1022,13 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     const priM = M.priority, priS = S ? S.priority : [];
     const boost = (p) => (P && P.boost[p.id]) || 0;
     const stage = stagePref();
+    // 質問2（いま最も手間がかかっている業務）の選択肢に結びつけた自由提案のカテゴリ（先頭の文字：ア〜ク）
+    const q2i = QIDX.find(qi => D.questions[qi].options.some(o => o.props || o.propCat));
+    const q2k = q2i === undefined ? -1 : state.answers[q2i];
+    const q2o = q2k >= 0 ? D.questions[q2i].options[q2k] : null;
+    const q2set = new Set((q2o && q2o.props) || []);
+    const q2cat = q2o && !q2o.other ? "Q2-" + (q2k + 1) : "";   // HPの新しい提案は、キーワード照合の結果（p.auto）で結びつける
+    const inQ2 = p => !!q2cat && (q2set.has(p.id) || !!(p.auto && p.auto[q2cat]));
     const scoreProp = (p) => {
       const why = [], b = boost(p);
       let sc = 3 * b;
@@ -983,14 +1036,22 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       else why.push(`「${(p.r.includes(main) || !S ? M : S).name}」の領域`);
       const pr = rankOf(priM, p.id); if (pr < 99) sc += 2 - pr * 0.05; else if (priS.includes(p.id)) sc += 0.5;
       sc += p.r[0] === main ? 2 : p.r.includes(main) ? 1.5 : (sub && p.r.includes(sub)) ? 0.5 : 0;
+      if (inQ2(p)){ sc += 3; why.splice(b ? Math.min(1, why.length) : 0, 0, `「${q2o.label}」に対応`); }
       if (stage && (p.stage || []).includes(stage)){ sc += 1.5; why.push(STAGE_WHY[stage] || stage); }
       if (gyoshu && gyoshu !== "その他" && p.gyoshu.includes(gyoshu)){ sc += 0.5; why.push(`「${gyoshu}」向け`); }
       return { sc, why: why.slice(0, 3) };
     };
-    shownProps = D.proposals.filter(p => (p.r.concat(p.rAuto || []).some(r => targets.includes(r)) || boost(p)) && fit(p))
+    const q2fitAny = D.proposals.some(x => inQ2(x) && fit(x));
+    const fitQ2 = p => fit(p) || (inQ2(p) && (gyoshu === "その他" || !q2fitAny));
+    shownProps = D.proposals.filter(p => (p.r.concat(p.rAuto || []).some(r => targets.includes(r)) || boost(p) || inQ2(p)) && fitQ2(p))
       .map(p => ({ p, ...scoreProp(p) }))
       .sort((a, b) => (b.sc - a.sc) || (fitRank(a.p) - fitRank(b.p)))
       .map(x => Object.assign(x.p, { _why: x.why, _sc: x.sc }));
+    // 上位の表示件数の中に質問2のカテゴリの提案がなければ、そのカテゴリの最上位の提案を表示件数の最後に入れる
+    if (q2cat && shownProps.length > PROPS_FIRST && !shownProps.slice(0, PROPS_FIRST).some(inQ2)){
+      const k = shownProps.findIndex(inQ2);
+      if (k > 0){ const [p] = shownProps.splice(k, 1); shownProps.splice(PROPS_FIRST - 1, 0, p); }
+    }
     currentSheet = P;
     $("rPropLead").textContent = "回答内容から、御社の課題に合うAIソリューションを選びました。" +
       (gyoshu && gyoshu !== "その他" ? `「${gyoshu}」向け、または業種を問わない提案です。` : "業種を問わない提案を中心に選んでいます。") +
@@ -1472,8 +1533,20 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       const sc = h.reduce((a, k) => a + (head.includes(k) ? 1 + ((p.title || "").includes(k) ? K.titleBonus : 0) : K.overviewWeight), 0);
       if (sc >= (catR.includes(rid) ? K.min : K.minOther)) hits.push({ sc, code: q.id + "-" + (oi + 1), rid, h });
     }));
+    // 質問2（最初のお悩み）の選択肢も照合する（コードは Q2-番号）
+    const q2 = (D.questions || []).find(q => q.options.some(o => o.kw && o.kw.length));
+    const q2hits = [];
+    if (q2) q2.options.forEach((o, oi) => {
+      const h0 = (o.kw || []).filter(k => head.includes(k) || ov.includes(k));
+      const h = h0.filter(k => !h0.some(j => j !== k && j.includes(k)));
+      if (!h.length) return;
+      const rid = Object.entries(o.w || {}).sort((a, b) => b[1] - a[1]).map(x => x[0])[0];
+      const sc = h.reduce((a, k) => a + (head.includes(k) ? 1 + ((p.title || "").includes(k) ? K.titleBonus : 0) : K.overviewWeight), 0);
+      if (rid && sc >= (Object.keys(o.w).some(r => catR.includes(r)) ? K.min : K.minOther)) q2hits.push({ sc, code: q2.id + "-" + (oi + 1), rid, h });
+    });
     hits.sort((a, b) => b.sc - a.sc);
     const auto = {}, areas = [];
+    q2hits.sort((a, b) => b.sc - a.sc).slice(0, 2).forEach(x => { auto[x.code] = x.h; });   // 質問2の選択肢は、点の高い2つまで
     hits.slice(0, K.max).forEach(x => { auto[x.code] = x.h; if (!areas.includes(x.rid)) areas.push(x.rid); });
     return { auto, areas };
   }
