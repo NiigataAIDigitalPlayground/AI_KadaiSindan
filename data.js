@@ -1,6 +1,6 @@
 // このファイルは make_data.py で自動生成されます。直接編集しないでください。
 window.SHINDAN_DATA = {
- "generated": "2026-11-20",
+ "generated": "2026-12-01",
  "source": "課題診断_マスタデータ_v7.xlsx",
  "results": [
   {
@@ -238,7 +238,273 @@ window.SHINDAN_DATA = {
      "label": "その他",
      "w": {}
     }
-   ]
+   ],
+   "lead": "はじめに、御社について教えてください"
+  },
+  {
+   "id": "Q3",
+   "kind": "基本",
+   "text": "会社として、いちばん困っていることに近いものはどれですか",
+   "use": "",
+   "tie": null,
+   "options": [
+    {
+     "label": "ベテランの技術や判断が、若手に引き継げていない",
+     "w": {
+      "R1": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "人手が足りず、日々の作業に追われている",
+     "w": {
+      "R2": 1,
+      "R3": 1,
+      "R4": 1,
+      "R5": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "売上・集客や、商品・サービスの発信が伸び悩んでいる",
+     "w": {
+      "R6": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "新しい商品・サービスや、事業の柱をつくりたい",
+     "w": {
+      "R7": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "仕事のやり方が人によってばらばらで、ミスや手戻りが多い",
+     "w": {
+      "R1": 1,
+      "R2": 1,
+      "R3": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "社内にAI・ITを進める人や知識が足りない",
+     "w": {
+      "R8": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "特にない・まだはっきりしない",
+     "w": {
+      "R8": 1
+     },
+     "pub": "",
+     "stage": ""
+    }
+   ],
+   "lead": "御社全体の課題について伺います"
+  },
+  {
+   "id": "Q4",
+   "kind": "基本",
+   "text": "社内に多くたまっている情報・データはどれですか",
+   "use": "",
+   "tie": null,
+   "options": [
+    {
+     "label": "紙の帳票・手書き書類・図面",
+     "w": {
+      "R2": 2
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "不具合記録・技術資料・マニュアル",
+     "w": {
+      "R1": 2,
+      "R5": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "画像・映像・センサーのデータ",
+     "w": {
+      "R3": 2,
+      "R7": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "受注・販売・顧客とのやりとりの記録",
+     "w": {
+      "R4": 1,
+      "R6": 2
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "社内の文書・ファイル（規程・提案書・メールなど）",
+     "w": {
+      "R1": 1,
+      "R8": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "特にない・わからない",
+     "w": {},
+     "pub": "",
+     "stage": ""
+    }
+   ],
+   "lead": "御社全体の課題について伺います"
+  },
+  {
+   "id": "Q5",
+   "kind": "基本",
+   "text": "AIで実現したいことに、最も近いものはどれですか",
+   "use": "",
+   "tie": 1,
+   "options": [
+    {
+     "label": "熟練者の知識や技能を、誰でも使えるようにしたい",
+     "w": {
+      "R1": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "定型的な作業を自動化して、手間を減らしたい",
+     "w": {
+      "R2": 2,
+      "R4": 1,
+      "R5": 2
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "売上アップや、新しいサービスにつなげたい",
+     "w": {
+      "R6": 2,
+      "R7": 2
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "社員がAIを使いこなせる環境・体制を整えたい",
+     "w": {
+      "R8": 3
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "お客様や社外からの問い合わせに、すばやく対応したい",
+     "w": {
+      "R5": 2,
+      "R6": 1
+     },
+     "pub": "",
+     "stage": ""
+    },
+    {
+     "label": "まだわからない。AIで何ができるかを知りたい",
+     "w": {
+      "R8": 2
+     },
+     "pub": "",
+     "stage": ""
+    }
+   ],
+   "lead": "御社全体の課題について伺います"
+  },
+  {
+   "id": "Q6",
+   "kind": "基本",
+   "text": "AIやITツールの活用状況に、最も近いものはどれですか",
+   "use": "既に導入済みのAI技術やツール",
+   "tie": null,
+   "options": [
+    {
+     "label": "ほとんど使っていない",
+     "w": {},
+     "pub": "なし",
+     "stage": ""
+    },
+    {
+     "label": "社員が個人で、生成AIなどを試している",
+     "w": {
+      "R8": 1
+     },
+     "pub": "生成AI（社員が個人で試用）",
+     "stage": ""
+    },
+    {
+     "label": "一部の業務で導入したが、社内に広がっていない",
+     "w": {
+      "R8": 2
+     },
+     "pub": "生成AI・ITツール（一部の業務で導入。社内への定着はこれから）",
+     "stage": ""
+    },
+    {
+     "label": "業務で活用しており、さらに広げたい",
+     "w": {},
+     "pub": "生成AI・ITツール（業務で活用中）",
+     "stage": ""
+    }
+   ],
+   "lead": "御社全体の課題について伺います"
+  },
+  {
+   "id": "Q7",
+   "kind": "基本",
+   "text": "AIソリューションの導入について、考えに最も近いものはどれですか",
+   "use": "AI開発者へのメッセージ",
+   "tie": null,
+   "options": [
+    {
+     "label": "すでにあるサービスを、すぐに試してみたい",
+     "w": {},
+     "pub": "既に提供されているサービスで、早く試せる提案を希望します。",
+     "stage": "提供中"
+    },
+    {
+     "label": "自社の業務に合わせて、開発・カスタマイズしたい",
+     "w": {},
+     "pub": "自社の業務に合わせた開発・カスタマイズに対応いただける提案を希望します。",
+     "stage": "個別開発"
+    },
+    {
+     "label": "まずは小さく試して、効果を確かめたい",
+     "w": {},
+     "pub": "まずは小さく実証し、効果を確かめながら進められる提案を希望します。",
+     "stage": "試作・実証"
+    },
+    {
+     "label": "まだ決めていない。まずは話を聞いてみたい",
+     "w": {},
+     "pub": "進め方はまだ決めていないため、進め方の選択肢も含めてご提案いただけると助かります。",
+     "stage": ""
+    }
+   ],
+   "lead": "御社全体の課題について伺います"
   },
   {
    "id": "Q2",
@@ -1039,267 +1305,9 @@ window.SHINDAN_DATA = {
      "other": true
     }
    ],
-   "note": "いちばん近いものを1つ選んでください。どれにも当てはまらない場合は、いちばん下の「その他」を選んでください。"
-  },
-  {
-   "id": "Q3",
-   "kind": "基本",
-   "text": "会社として、いちばん困っていることに近いものはどれですか",
-   "use": "",
-   "tie": null,
-   "options": [
-    {
-     "label": "ベテランの技術や判断が、若手に引き継げていない",
-     "w": {
-      "R1": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "人手が足りず、日々の作業に追われている",
-     "w": {
-      "R2": 1,
-      "R3": 1,
-      "R4": 1,
-      "R5": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "売上・集客や、商品・サービスの発信が伸び悩んでいる",
-     "w": {
-      "R6": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "新しい商品・サービスや、事業の柱をつくりたい",
-     "w": {
-      "R7": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "仕事のやり方が人によってばらばらで、ミスや手戻りが多い",
-     "w": {
-      "R1": 1,
-      "R2": 1,
-      "R3": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "社内にAI・ITを進める人や知識が足りない",
-     "w": {
-      "R8": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "特にない・まだはっきりしない",
-     "w": {
-      "R8": 1
-     },
-     "pub": "",
-     "stage": ""
-    }
-   ]
-  },
-  {
-   "id": "Q4",
-   "kind": "基本",
-   "text": "社内に多くたまっている情報・データはどれですか",
-   "use": "",
-   "tie": null,
-   "options": [
-    {
-     "label": "紙の帳票・手書き書類・図面",
-     "w": {
-      "R2": 2
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "不具合記録・技術資料・マニュアル",
-     "w": {
-      "R1": 2,
-      "R5": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "画像・映像・センサーのデータ",
-     "w": {
-      "R3": 2,
-      "R7": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "受注・販売・顧客とのやりとりの記録",
-     "w": {
-      "R4": 1,
-      "R6": 2
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "社内の文書・ファイル（規程・提案書・メールなど）",
-     "w": {
-      "R1": 1,
-      "R8": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "特にない・わからない",
-     "w": {},
-     "pub": "",
-     "stage": ""
-    }
-   ]
-  },
-  {
-   "id": "Q5",
-   "kind": "基本",
-   "text": "AIで実現したいことに、最も近いものはどれですか",
-   "use": "",
-   "tie": 1,
-   "options": [
-    {
-     "label": "熟練者の知識や技能を、誰でも使えるようにしたい",
-     "w": {
-      "R1": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "定型的な作業を自動化して、手間を減らしたい",
-     "w": {
-      "R2": 2,
-      "R4": 1,
-      "R5": 2
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "売上アップや、新しいサービスにつなげたい",
-     "w": {
-      "R6": 2,
-      "R7": 2
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "社員がAIを使いこなせる環境・体制を整えたい",
-     "w": {
-      "R8": 3
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "お客様や社外からの問い合わせに、すばやく対応したい",
-     "w": {
-      "R5": 2,
-      "R6": 1
-     },
-     "pub": "",
-     "stage": ""
-    },
-    {
-     "label": "まだわからない。AIで何ができるかを知りたい",
-     "w": {
-      "R8": 2
-     },
-     "pub": "",
-     "stage": ""
-    }
-   ]
-  },
-  {
-   "id": "Q6",
-   "kind": "基本",
-   "text": "AIやITツールの活用状況に、最も近いものはどれですか",
-   "use": "既に導入済みのAI技術やツール",
-   "tie": null,
-   "options": [
-    {
-     "label": "ほとんど使っていない",
-     "w": {},
-     "pub": "なし",
-     "stage": ""
-    },
-    {
-     "label": "社員が個人で、生成AIなどを試している",
-     "w": {
-      "R8": 1
-     },
-     "pub": "生成AI（社員が個人で試用）",
-     "stage": ""
-    },
-    {
-     "label": "一部の業務で導入したが、社内に広がっていない",
-     "w": {
-      "R8": 2
-     },
-     "pub": "生成AI・ITツール（一部の業務で導入。社内への定着はこれから）",
-     "stage": ""
-    },
-    {
-     "label": "業務で活用しており、さらに広げたい",
-     "w": {},
-     "pub": "生成AI・ITツール（業務で活用中）",
-     "stage": ""
-    }
-   ]
-  },
-  {
-   "id": "Q7",
-   "kind": "具体（共通）",
-   "text": "AIソリューションの導入について、考えに最も近いものはどれですか",
-   "use": "AI開発者へのメッセージ",
-   "tie": null,
-   "options": [
-    {
-     "label": "すでにあるサービスを、すぐに試してみたい",
-     "w": {},
-     "pub": "既に提供されているサービスで、早く試せる提案を希望します。",
-     "stage": "提供中"
-    },
-    {
-     "label": "自社の業務に合わせて、開発・カスタマイズしたい",
-     "w": {},
-     "pub": "自社の業務に合わせた開発・カスタマイズに対応いただける提案を希望します。",
-     "stage": "個別開発"
-    },
-    {
-     "label": "まずは小さく試して、効果を確かめたい",
-     "w": {},
-     "pub": "まずは小さく実証し、効果を確かめながら進められる提案を希望します。",
-     "stage": "試作・実証"
-    },
-    {
-     "label": "まだ決めていない。まずは話を聞いてみたい",
-     "w": {},
-     "pub": "進め方はまだ決めていないため、進め方の選択肢も含めてご提案いただけると助かります。",
-     "stage": ""
-    }
-   ]
+   "note": "いちばん近いものを1つ選んでください。どれにも当てはまらない場合は、いちばん下の「その他」を選んでください。",
+   "role": "specific",
+   "lead": "ここからは、具体的な課題について伺います"
   }
  ],
  "deep": {
@@ -1393,6 +1401,17 @@ window.SHINDAN_DATA = {
        "判断理由",
        "受注残"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -1475,6 +1494,17 @@ window.SHINDAN_DATA = {
        "規程",
        "教材"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -1562,6 +1592,17 @@ window.SHINDAN_DATA = {
        "撮影",
        "文字起こし"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -1652,6 +1693,17 @@ window.SHINDAN_DATA = {
        "記録",
        "文字起こし"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -1735,6 +1787,17 @@ window.SHINDAN_DATA = {
        "RPA",
        "各種システム"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -1823,6 +1886,17 @@ window.SHINDAN_DATA = {
        "導入診断",
        "業務フロー"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -1910,6 +1984,17 @@ window.SHINDAN_DATA = {
        "養殖",
        "生育"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -1992,6 +2077,17 @@ window.SHINDAN_DATA = {
        "予兆",
        "損失"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -2064,6 +2160,17 @@ window.SHINDAN_DATA = {
        "段階的",
        "データが少な"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "活用できるデータはこれから確認する",
+      "title": "",
+      "word": "AI",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -2150,6 +2257,17 @@ window.SHINDAN_DATA = {
        "工程",
        "受注残"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -2231,6 +2349,17 @@ window.SHINDAN_DATA = {
        "一元",
        "全体最適"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -2309,6 +2438,17 @@ window.SHINDAN_DATA = {
        "可視化",
        "ダッシュボード"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -2393,6 +2533,17 @@ window.SHINDAN_DATA = {
        "通訳",
        "翻訳"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -2473,6 +2624,17 @@ window.SHINDAN_DATA = {
        "通訳",
        "外国人"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -2554,6 +2716,17 @@ window.SHINDAN_DATA = {
        "多言語",
        "24時間"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -2642,6 +2815,17 @@ window.SHINDAN_DATA = {
        "意思決定",
        "反応"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -2722,6 +2906,17 @@ window.SHINDAN_DATA = {
        "本音",
        "測定"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "まだ現状の問題点を整理しきれていない",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -2808,6 +3003,17 @@ window.SHINDAN_DATA = {
        "来店",
        "マッチング"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -2898,6 +3104,17 @@ window.SHINDAN_DATA = {
        "何から",
        "課題発見"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -2973,6 +3190,17 @@ window.SHINDAN_DATA = {
        "導入実績",
        "社会実装"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "構想の内容や段階を整理しているところ",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -3052,6 +3280,17 @@ window.SHINDAN_DATA = {
        "助成",
        "申請"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "進め方から一緒に考えてくれるパートナー",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -3138,6 +3377,17 @@ window.SHINDAN_DATA = {
        "外部に出さない",
        "安全な環境"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": true
      }
     ]
    },
@@ -3218,6 +3468,17 @@ window.SHINDAN_DATA = {
        "ユーザー数無制限",
        "全社員"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "社内の業務",
+      "title": "",
+      "word": "",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    },
@@ -3299,6 +3560,17 @@ window.SHINDAN_DATA = {
        "運用定着",
        "月額"
       ]
+     },
+     {
+      "label": "その他（あてはまるものがない）",
+      "phrase": "AIを活用して、課題が解決されている状態",
+      "title": "",
+      "word": "AI活用",
+      "boost": [],
+      "kw": [],
+      "issues": [],
+      "other": true,
+      "fromSpecific": false
      }
     ]
    }
@@ -5171,7 +5443,270 @@ window.SHINDAN_DATA = {
     "51〜100名",
     "101〜300名",
     "301名以上"
-   ]
+   ],
+   "items": [
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.2080869091",
+     "label": "課題のタイトル",
+     "type": "text",
+     "req": true,
+     "key": "title"
+    },
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.1129161742",
+     "label": "課題の内容",
+     "type": "textarea",
+     "req": true,
+     "key": "content",
+     "rows": 8
+    },
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.1040922619",
+     "label": "課題解決のありたい姿/AIで実現したいこと",
+     "type": "textarea",
+     "req": false,
+     "key": "goal",
+     "rows": 4
+    },
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.915259598",
+     "label": "期待する効果",
+     "type": "checkbox",
+     "req": true,
+     "key": "effects",
+     "other": true,
+     "options": [
+      "業務効率化",
+      "売上向上",
+      "コスト削減",
+      "人手不足対応・省人化",
+      "属人化解消",
+      "精度・品質向上",
+      "新規事業創出",
+      "新商品・新サービス開発",
+      "AI関連サービスの開発"
+     ]
+    },
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.1262010413",
+     "label": "既に導入済みのAI技術やツールがあれば教えてください。",
+     "type": "text",
+     "req": false,
+     "key": "tools"
+    },
+    {
+     "sec": "掲載する課題",
+     "entry": "entry.1100066105",
+     "label": "AI開発者へのメッセージ",
+     "type": "textarea",
+     "req": true,
+     "key": "message",
+     "rows": 3
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.341235116",
+     "label": "会社・団体名",
+     "type": "text",
+     "req": true,
+     "key": "company",
+     "ac": "organization"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.1125479994",
+     "label": "ご担当者氏名",
+     "type": "text",
+     "req": true,
+     "key": "person",
+     "ac": "name"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.1612493338",
+     "label": "部署名/役職名",
+     "type": "text",
+     "req": true,
+     "key": "dept",
+     "ac": "organization-title"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.1320614062",
+     "label": "メールアドレス",
+     "type": "email",
+     "req": true,
+     "key": "email",
+     "ac": "email"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.665984272",
+     "label": "電話番号",
+     "type": "tel",
+     "req": true,
+     "key": "tel",
+     "ac": "tel"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.489422670",
+     "label": "会社住所",
+     "type": "text",
+     "req": true,
+     "key": "address",
+     "ac": "street-address"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.340071917",
+     "label": "業種",
+     "type": "radio",
+     "req": true,
+     "key": "gyoshu",
+     "other": true,
+     "options": [
+      "食品製造",
+      "製造（金属・機械）",
+      "建設",
+      "農林水産",
+      "観光・宿泊",
+      "運輸・物流",
+      "卸売・小売",
+      "サービス",
+      "医療・福祉",
+      "IT",
+      "自治体・公的機関"
+     ]
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.1110764018",
+     "label": "事業内容",
+     "type": "textarea",
+     "req": true,
+     "key": "jigyo",
+     "rows": 2
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.904447766",
+     "label": "従業員数",
+     "type": "radio",
+     "req": true,
+     "key": "jugyoin",
+     "options": [
+      "〜5名",
+      "6〜20名",
+      "21〜50名",
+      "51〜100名",
+      "101〜300名",
+      "301名以上"
+     ]
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.1167503469",
+     "label": "会社ホームページURL",
+     "type": "text",
+     "req": true,
+     "key": "hp",
+     "ac": "url"
+    },
+    {
+     "sec": "会社・ご担当者",
+     "entry": "entry.680039217",
+     "label": "本事業を何でお知りになりましたか。",
+     "type": "radio",
+     "req": true,
+     "key": "chiru",
+     "other": true,
+     "options": [
+      "新潟県からの案内",
+      "事務局からの案内",
+      "新潟県工業技術総合研究所からの案内",
+      "ホームページ",
+      "チラシ",
+      "SNS",
+      "説明会に参加して",
+      "関連イベントに参加して",
+      "知人からの紹介"
+     ]
+    },
+    {
+     "sec": "パートナー像・予算・進め方",
+     "entry": "entry.1395277062",
+     "label": "AI開発者の所在地希望",
+     "type": "radio",
+     "req": true,
+     "key": "shozai",
+     "options": [
+      "こだわりなし",
+      "県内希望",
+      "県外も含めて検討"
+     ]
+    },
+    {
+     "sec": "パートナー像・予算・進め方",
+     "entry": "entry.1872680213",
+     "label": "連携や導入を想定する特定のAI開発者・企業があれば教えてください。",
+     "type": "textarea",
+     "req": false,
+     "key": "partner",
+     "rows": 2
+    },
+    {
+     "sec": "パートナー像・予算・進め方",
+     "entry": "entry.825064944",
+     "label": "想定する予算感",
+     "type": "radio",
+     "req": true,
+     "key": "budget",
+     "options": [
+      "未定・わからない",
+      "1～10万円",
+      "10～50万円",
+      "50～100万円",
+      "100～300万円",
+      "300～500万円",
+      "500～1000万円",
+      "1000万円以上"
+     ]
+    },
+    {
+     "sec": "パートナー像・予算・進め方",
+     "entry": "entry.238463462",
+     "label": "ご担当者の決裁権限",
+     "type": "radio",
+     "req": true,
+     "key": "kessai",
+     "other": true,
+     "options": [
+      "自身で決裁可",
+      "上長承認が必要",
+      "役員承認が必要",
+      "取締役会の決議が必要"
+     ]
+    },
+    {
+     "sec": "パートナー像・予算・進め方",
+     "entry": "entry.952090941",
+     "label": "その他ご意見ご要望など",
+     "type": "textarea",
+     "req": false,
+     "key": "iken",
+     "rows": 2
+    }
+   ],
+   "submit": {
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLSc5Bo2MW7jshG0omxxuzNIqOnQRNsNXGKcL1yeahIb5_uWxQg/formResponse",
+    "pageHistory": "0,1"
+   }
   },
   "mendan": {
    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfwsfhgwnYorlgOE9RvU4HElo4knyLdslad6E_jBvCH9wptcg/viewform",
