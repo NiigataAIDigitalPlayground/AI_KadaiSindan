@@ -109,6 +109,44 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 @media (prefers-reduced-motion:reduce){.radar .area{animation:none}}
 
 /* 課題の整理 */
+.result-back{display:inline-block;margin:0 0 16px;font-size:15px}
+.answers{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:18px 28px;margin:0 0 40px}
+.answers summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.entry .entry-ans{margin:0 0 24px;padding:14px 22px}
+.entry .entry-ans .ans-table{font-size:14px}
+.entry .entry-ans .ans-note{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+.ans-table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15px;line-height:1.55}
+.ans-table th,.ans-table td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.ans-table thead th{background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-color:var(--ink)}
+.ans-table .no{width:3.2em;text-align:center;color:var(--ink-2);white-space:nowrap}
+.ans-table thead .no{color:#fff}
+.ans-table td.q{color:var(--ink-2);width:46%}
+.ans-table td.a{font-weight:700}
+.ans-table td.a.other{font-weight:400;color:var(--ink-2)}
+.ans-table tr.sec th{background:var(--sky-pale);font-size:13px;color:var(--ink);padding:6px 12px}
+.apply{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius-l);padding:32px 40px;margin:0 0 64px}
+.apply h3{margin:0 0 8px;font-size:22px}
+.apply .lead{color:var(--ink-2);margin:0 0 20px}
+.apply .ap-sec{margin:28px 0 12px;padding-left:10px;border-left:4px solid var(--sky);font-size:16px;font-weight:700}
+.apply .fld{margin:0 0 16px}
+.apply .fld > label,.apply .fld > .lbl{display:block;font-size:14px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.apply .req{color:var(--pink);margin-left:4px}
+.apply input[type=text],.apply input[type=email],.apply input[type=tel],.apply textarea{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.apply textarea{line-height:1.6;resize:vertical}
+.apply input:focus,.apply textarea:focus{outline:none;border-color:var(--sky)}
+.apply [aria-invalid=true]{border-color:var(--pink)!important}
+.apply .chips{display:flex;flex-wrap:wrap;gap:8px}
+.apply .chips label{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;background:#fff}
+.apply .chips label:has(input:checked){border-color:var(--ink);background:var(--sky-pale)}
+.apply .chips input{accent-color:var(--ink)}
+.apply .chips[aria-invalid=true] label{border-color:var(--pink)}
+.apply .other-text{margin-top:8px}
+.apply .err{color:var(--pink);font-weight:700;min-height:1.5em;margin:8px 0 0}
+.apply .acts{margin-top:12px}
+.apply .note{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.apply-done{background:var(--sky-pale);border-radius:var(--radius-l);padding:28px 36px;margin:0 0 64px}
+.apply-done h3{margin:0 0 8px}
+.web #rFormMap,.web #toMap{display:none}
 .summary{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:32px 40px 28px;margin-bottom:32px}
 .summary .label{font-size:15px;color:var(--ink-2);margin:0 0 2px}
 .summary h2{font-size:clamp(24px,2.6vw,30px);line-height:1.45;margin:0 0 20px;word-break:keep-all;overflow-wrap:anywhere}
@@ -125,7 +163,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .summary dd.todo{color:var(--ink-2);font-size:15px}
 .tag.cat{background:var(--ink);color:#fff}
 .q-kind.deep{display:inline-block;background:var(--pink-pale);color:#B0215A;font-weight:700;padding:4px 14px;border-radius:999px}
-.cta{background:var(--ink);color:#fff;border-radius:var(--radius-l);padding:40px 44px;margin-bottom:64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.cta{background:var(--ink);color:#fff;border-radius:var(--radius-l);padding:40px 44px;margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 .cta h2{margin:0 0 10px;font-size:24px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .cta p{margin:0;color:#C9D6EA;font-size:16px;max-width:30em}
 .cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
@@ -137,7 +175,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .web .cta p{max-width:48em}
 .web .cta .qr{display:none}
 .web .cta .cta-actions{flex-wrap:wrap}
-.web .cta-link{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;order:-1}
+.web .cta-link{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;color:#C9D6EA;font-size:15px}
+.cta-go{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;order:-1}
 .web .cta-link:hover{filter:brightness(1.08)}
 .qr{margin:0;background:#fff;border-radius:var(--radius-s);padding:18px 18px 12px;text-align:center;border:4px solid var(--pink)}
 .qr-code{margin:0 auto}
@@ -338,6 +377,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   .rec > summary{grid-template-columns:1fr 1fr;gap:4px 12px}
   .rec .body dl{grid-template-columns:1fr}
   .staff .grid,.entry .grid,.entry-choice{grid-template-columns:1fr}
+  .answers{padding:14px 12px}.ans-table{font-size:13px}.ans-table th,.ans-table td{padding:7px 8px}.ans-table td.q{width:44%}.ans-table .no{width:2.4em}
+  .apply{padding:24px 18px}
   .options.grouped .og-grid{grid-template-columns:1fr}
   .pin-box{padding:28px 22px}
 }
@@ -388,6 +429,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       <p class="q-kind deep">診断結果を表示する前に</p>
       <h1 id="entryTitle" tabindex="-1">診断結果を記録して、ご案内を受け取りますか？</h1>
       <p class="lead" id="entryLead"></p>
+      <details class="answers entry-ans" open>
+        <summary>これまでの質問と回答</summary>
+        <table class="ans-table"><thead><tr><th scope="col" class="no">No.</th><th scope="col">質問</th><th scope="col">回答</th></tr></thead><tbody id="enAnsList"></tbody></table>
+        <p class="ans-note">回答を直す場合は、下の「前の質問へ戻る」から戻れます。</p>
+      </details>
       <div class="entry-choice" role="group" aria-label="会社情報を入力するかどうか">
         <button type="button" class="ch ch-yes" id="entryYes" aria-expanded="false" aria-controls="entryFields">
           <strong>会社情報を入力して結果を見る</strong>
@@ -424,6 +470,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 
   <!-- 結果 -->
   <section class="screen" id="s-result" hidden>
+    <button class="link-btn result-back" type="button" id="resultBack">← 前の画面に戻る</button>
     <div class="result-hero">
       <div>
         <p class="label">診断結果</p>
@@ -437,6 +484,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       <div id="rRadar"></div>
     </div>
 
+    <details class="answers" id="rAnswers" open>
+      <summary>回答した内容</summary>
+      <table class="ans-table"><thead><tr><th scope="col" class="no">No.</th><th scope="col">質問</th><th scope="col">回答</th></tr></thead><tbody id="rAnsList"></tbody></table>
+    </details>
+
     <div class="section props">
       <h2>御社におすすめのAIソリューション</h2>
       <p class="lead" id="rPropLead"></p>
@@ -444,6 +496,23 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       <h3 class="rest-head" id="restHead" hidden>ほかの提案</h3>
       <ul class="list" id="rProps"></ul>
       <button class="btn btn-secondary btn-small more" id="moreBtn" hidden>ほかの提案も見る</button>
+    </div>
+
+    <div class="cta">
+      <div class="cta-main">
+        <h2>この課題をHPに掲載して、AI開発者から提案を受けられます</h2>
+        <p id="ctaText">下の「HP掲載イメージ」の内容で、このページからそのまま応募できます。スマートフォンで入力する場合は、右のQRコードを読み取ってください。</p>
+        <div class="cta-actions">
+          <a class="btn btn-secondary" id="ctaSoudan" target="_blank" rel="noopener">応募前に事務局へ相談する</a>
+          <a class="cta-go" id="toApply" href="#applyForm">このページで応募する（入力欄へ）</a>
+          <a class="cta-link" id="ctaKadai" target="_blank" rel="noopener">Googleフォームで入力する</a>
+        </div>
+        <a class="to-map" href="#rFormMap" id="toMap">応募フォームに入る内容を確認する（ページの下へ）</a>
+      </div>
+      <figure class="qr">
+        <div class="qr-code" id="qrKadai" role="img" aria-label="課題応募フォームを開くQRコード"></div>
+        <figcaption>スマートフォンのカメラで読み取ってください</figcaption>
+      </figure>
     </div>
 
     <div class="summary" id="rSummary" hidden>
@@ -457,20 +526,18 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       <p class="s-note" id="sNote"></p>
     </div>
 
-    <div class="cta">
-      <div class="cta-main">
-        <h2>この課題をHPに掲載して、AI開発者から提案を受けられます</h2>
-        <p id="ctaText">右のQRコードをお手持ちのスマートフォンで読み取ると、上の「HP掲載イメージ」の内容を入力した状態で課題応募フォームが開きます。会社名・ご連絡先などをご入力ください。</p>
-        <div class="cta-actions">
-          <a class="btn btn-secondary" id="ctaSoudan" target="_blank" rel="noopener">応募前に事務局へ相談する</a>
-          <a class="cta-link" id="ctaKadai" target="_blank" rel="noopener">課題応募フォームを開く</a>
-        </div>
-        <a class="to-map" href="#rFormMap" id="toMap">応募フォームに入る内容を確認する（ページの下へ）</a>
-      </div>
-      <figure class="qr">
-        <div class="qr-code" id="qrKadai" role="img" aria-label="課題応募フォームを開くQRコード"></div>
-        <figcaption>スマートフォンのカメラで読み取ってください</figcaption>
-      </figure>
+
+    <form class="apply" id="applyForm" novalidate>
+      <h3>このページから、そのまま課題を応募する</h3>
+      <p class="lead" id="applyLead">診断から作った課題の内容と、入力いただいた会社情報が入っています。内容を確認・修正し、残りの項目を入力して送信してください。送信後、事務局が内容を確認し、HPに掲載します。</p>
+      <div id="applyFields"></div>
+      <p class="err" id="applyErr" role="alert"></p>
+      <div class="acts"><button class="btn btn-primary" type="submit" id="applyOk">この内容で課題を応募する</button></div>
+      <p class="note">送信すると、課題応募フォームに回答として届きます。掲載前に、事務局から内容の確認のご連絡をすることがあります。</p>
+    </form>
+    <div class="apply-done" id="applyDone" hidden tabindex="-1">
+      <h3>課題の応募を受け付けました</h3>
+      <p>ありがとうございました。事務局で内容を確認のうえ、HPに掲載します。確認のため、ご入力のメールアドレスにご連絡することがあります。</p>
     </div>
 
     <div class="section">
@@ -488,6 +555,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 
     <div class="end">
       <div class="row" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-secondary" id="resultBack2">前の画面に戻る</button>
         <button class="btn btn-secondary" id="restartBtn">もう一度診断する</button>
         <button class="btn btn-secondary btn-small" id="staffBtn">会社情報を登録する（事務局用）</button>
       </div>
@@ -619,6 +687,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const qAt = (i) => { const t = stepAt(i); return t.qi !== undefined ? D.questions[t.qi] : deepQs()[t.dj]; };
   const ansAt = (i) => { const t = stepAt(i); return t.qi !== undefined ? state.answers[t.qi] : state.deep[t.dj]; };
   const qByUse = (use) => D.questions.findIndex(q => q.use === use);
+  // 具体的なお悩み（質問7）：深掘りの分野と見出しは、この回答で決める
+  const SPEC_QI = QIDX.find(qi => D.questions[qi].role === "specific");
+  const specificOpt = () => SPEC_QI === undefined ? null : D.questions[SPEC_QI].options[state.answers[SPEC_QI]] || null;
 
   /* ---------- 画面切り替え ---------- */
   function show(id){
@@ -634,10 +705,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     $("qCount").textContent = `質問 ${state.i + 1} / ${n}`;
     $("qBar").innerHTML = Array.from({length: n}, (_, k) => `<li class="${k < state.i ? "done" : k === state.i ? "now" : ""}"></li>`).join("");
     const t = stepAt(state.i), isDeep = t.dj !== undefined, isTail = !isDeep && TAIL.includes(t.qi);
-    $("qKind").className = "q-kind" + (isDeep || isTail ? " deep" : "");
-    $("qKind").textContent = isDeep ? `「${D.results.find(r => r.id === state.deepFor).name}」について、もう少し詳しく伺います`
+    const so = specificOpt();
+    $("qKind").className = "q-kind" + (isDeep || isTail || q.role === "specific" ? " deep" : "");
+    $("qKind").textContent = isDeep ? (so && !so.other ? `「${so.label}」について、もう少し詳しく伺います` : "御社の課題を整理するため、もう少し詳しく伺います")
       : isTail ? "最後に、AIソリューションの導入について伺います"
-      : q.kind === "基本情報" ? "はじめに、御社について教えてください" : "";
+      : q.lead || (q.kind === "基本情報" ? "はじめに、御社について教えてください" : "");
     $("qText").textContent = q.text;
     const box = $("qOptions");
     const optBtn = (o, k) => `<button class="opt${o.other ? " other" : ""}" data-k="${k}" aria-pressed="${ansAt(state.i) === k}">` +
@@ -708,7 +780,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     $("entryForm").reset(); $("entryErr").textContent = ""; openEntryFields(false);
     for (const el of $("entryForm").querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
   }
-  function showEntry(){ $("entryErr").textContent = ""; show("s-entry"); $("entryTitle").focus({preventScroll:true}); }
+  function showEntry(){ $("entryErr").textContent = ""; renderAnswers("enAnsList"); show("s-entry"); $("entryTitle").focus({preventScroll:true}); }
   $("entryForm").addEventListener("submit", e => {
     e.preventDefault();
     const v = Object.fromEntries(Object.entries(EN).map(([k, id]) => [k, $(id).value.trim().replace(/\s+/g, " ")]));
@@ -726,6 +798,13 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   $("entryYes").addEventListener("click", () => { openEntryFields(true); $("enCompany").focus(); });
   for (const id of ["entrySkip", "entrySkip2"]) $(id).addEventListener("click", () => { state.entry = null; showResult(); });
   $("entryBack").addEventListener("click", () => { state.i = total() - 1; renderQuestion(); show("s-question"); });
+  // 診断結果から1つ戻る：会社情報を入力するかの画面（入力した内容はそのまま）。その画面を出していない場合は最後の質問
+  function backFromResult(){
+    if (ENTRY_ON){ openEntryFields(!!state.entry); showEntry(); }
+    else { state.i = total() - 1; renderQuestion(); show("s-question"); }
+    scrollTo(0, 0);
+  }
+  for (const id of ["resultBack", "resultBack2"]) $(id).addEventListener("click", backFromResult);
 
   /* ---------- 診断結果の送信（スプレッドシート） ---------- */
   //   Google Apps Script のウェブアプリに JSON を送る。送れなかった分はこのブラウザに残し、次に開いたとき・通信が戻ったときに送り直す
@@ -798,6 +877,13 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     };
     const tie = TIE_ORDER.flatMap(pref);
     const rank = ids.slice().sort((a, b) => (norm[b] - norm[a]) || (rankOf(tie, a) - rankOf(tie, b)));
+    // 具体的なお悩み（質問7）を選んでいれば、その選択肢のいちばん配点の高い分野を主区分にする（同点は全体の傾向で決める）
+    const so = specificOpt();
+    if (so && Object.keys(so.w || {}).length){
+      const m = Object.keys(so.w).sort((a, b) => (so.w[b] - so.w[a]) || (norm[b] - norm[a]) || (rankOf(tie, a) - rankOf(tie, b)))[0];
+      const s2 = rank.find(r => r !== m && norm[r] > 0) || null;
+      return { norm, main: m, sub: s2 };
+    }
     // 「その他」「わからない」ばかりで配点がないときは、AI活用の進め方の整理（R8）から考える
     if (!(norm[rank[0]] > 0) && ids.includes("R8")) return { norm, main: "R8", sub: null };
     return { norm, main: rank[0], sub: norm[rank[1]] > 0 ? rank[1] : null };
@@ -839,7 +925,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       .map(q => `・${shortQ(q.text)}：${answerOf(q.id) || "未回答"}`).join("\n");
   }
   // 深掘り質問の次に聞く「具体（共通）」の質問で選んだ、優先する提案の段階（例：提供中）
-  const stagePref = () => { for (const qi of TAIL){ const o = D.questions[qi].options[state.answers[qi]]; if (o && o.stage) return o.stage; } return ""; };
+  const stagePref = () => { for (const qi of QIDX){ const o = D.questions[qi].options[state.answers[qi]]; if (o && o.stage) return o.stage; } return ""; };
   // 深掘り質問の回答から「課題の整理」を作る。深掘り質問がない区分では null
   // 型の {1}{2}{3}（整理文）と {1語}{3語}（タイトル用の語）を、深掘りの回答で置き換える
   function fillTpl(tpl, picked){
@@ -853,7 +939,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const MSG = "AI開発者へのメッセージ", TOOLS = "既に導入済みのAI技術やツール";
   function problemSheet(M){
     const qs = deepQs();
-    const picked = qs.map((q, j) => ({ q, o: q.options[state.deep[j]] })).filter(x => x.o);
+    // 深掘りの「その他」：1問目は、質問7で選んだお悩みをそのまま使う
+    const so = specificOpt();
+    const resolve = (o) => !o || !o.fromSpecific ? o
+      : { ...o, phrase: so && !so.other ? so.label : `${M.name}に関わる業務`, word: so && !so.other ? so.label : "業務" };
+    const picked = qs.map((q, j) => ({ q, o: resolve(q.options[state.deep[j]]) })).filter(x => x.o);
     if (!picked.length) return null;
     const title = (picked.length === qs.length && fillTpl(M.titleTpl, picked)) || picked.find(x => x.o.title)?.o.title || "";
     const summary = picked.length === qs.length ? fillTpl(M.summaryTpl, picked) : "";
@@ -939,21 +1029,21 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       $("sSummary").textContent = P.summary;
       const row = (k, v, cls = "") => `<dt>${esc(k)}</dt><dd class="${cls}">${esc(v)}</dd>`;
       $("sRows").innerHTML =
-        row("業種", gyoshu && gyoshu !== "その他" ? gyoshu : "（応募フォームでご入力ください）", gyoshu && gyoshu !== "その他" ? "" : "todo") +
-        row("従業員数", jugyoin || "（応募フォームでご入力ください）", jugyoin ? "" : "todo") +
+        row("業種", gyoshu && gyoshu !== "その他" ? gyoshu : "（下の入力欄でご入力ください）", gyoshu && gyoshu !== "その他" ? "" : "todo") +
+        row("従業員数", jugyoin || "（下の入力欄でご入力ください）", jugyoin ? "" : "todo") +
         row("既に導入済みのAI技術やツール", P.tools) +
         row("具体的なイメージ", P.image, "pre") +
         row("AI開発者へのメッセージ", P.message) +
-        row("会社所在地・事業内容", "（応募フォームでご入力ください）", "todo");
+        row("会社所在地・事業内容", "（下の入力欄でご入力ください）", "todo");
       $("sNote").textContent = KIOSK
         ? "この内容は、下のQRコードから開く課題応募フォームに入力されます。事務局で内容を確認・調整のうえ、HPに掲載します。"
-        : "この内容は、課題応募フォームに下書きとして入力されます。事務局で内容を確認・調整のうえ、HPに掲載します。";
+        : "この内容は、下の入力欄に下書きとして入っています。事務局で内容を確認・調整のうえ、HPに掲載します。";
     }
 
     // 課題応募フォーム
     const F = D.forms.kadai;
     { const c = $("ctaText"); c.dataset.base = c.dataset.base || c.textContent;
-      c.textContent = E ? c.dataset.base.replace("会社名・ご連絡先などをご入力", "入力いただいた会社名・ご連絡先も入っています。そのほかの項目をご入力") : c.dataset.base; }
+      c.textContent = c.dataset.base; }
     const resultText = `【診断結果】${M.name}` + (S ? `（副区分：${S.name}）` : "");
     const situation = M.situations.join("／");
     const detail = P ? `${P.summary}\n\n${sheetText(P, P.rows)}\n${resultText}` : `${resultText}\n該当する状況：${situation}`;
@@ -977,6 +1067,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     const linkPairs = [...base, [F.route, F.routeKadai],
       [F.title, title], [F.content, `${detail}\n\n${answerSummary()}`], ...effects.map(e => [F.effects, e]), ...extra];
     $("ctaKadai").href = safeFormUrl(F.url, linkPairs, F.content);
+    renderAnswers();
+    renderApply(linkPairs, { E, gyoshu });
     // QR版：HPに載る項目（タイトル・概要・AI開発者へのメッセージ・導入済みのAI）を優先して入れ、
     // 余裕があれば期待する効果・ありたい姿も入れる（入りきらない項目は後ろから省く）
     const qrKeep = [...base, [F.route, F.routeKadai], [F.title, title]];
@@ -1090,6 +1182,102 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     show("s-result");
     $("rName").focus({preventScroll:true});
   }
+  // 回答した内容（共通の質問 → 深掘り質問の順）
+  function renderAnswers(target = "rAnsList"){
+    // [区切り, 質問, 選んだ選択肢]：区切りは質問の見出し（御社について／全体の課題／具体的な課題）にそろえる
+    const rows = [];
+    const secOf = (q) => q.role === "specific" ? "具体的な課題" : q.kind === "基本情報" ? "御社について" : "御社全体の課題";
+    for (const qi of BASIC) rows.push([secOf(D.questions[qi]), D.questions[qi].text, D.questions[qi].options[state.answers[qi]]]);
+    deepQs().forEach((q, j) => rows.push(["具体的な課題", q.text, q.options[state.deep[j]]]));
+    for (const qi of TAIL) rows.push(["導入の進め方", D.questions[qi].text, D.questions[qi].options[state.answers[qi]]]);
+    let sec = "";
+    $(target).innerHTML = rows.map(([g, q, o], k) => (g !== sec ? `<tr class="sec"><th colspan="3" scope="rowgroup">${esc(sec = g)}</th></tr>` : "") +
+      `<tr><td class="no">${k + 1}</td><td class="q">${esc(q)}</td><td class="a${o && o.other ? " other" : ""}">${esc(o ? o.label : "未回答")}</td></tr>`).join("");
+  }
+
+  /* ---------- 結果画面からそのまま課題応募 ---------- */
+  //   課題応募フォーム（Googleフォーム）の全項目を出し、送信ボタンでフォームに直接送る（課題の応募方法は「課題の入力に進む」）
+  let applyItems = [];
+  function renderApply(pairs, { E, gyoshu }){
+    const K = D.forms.kadai; applyItems = K.items || [];
+    $("applyForm").hidden = !applyItems.length || !K.submit; $("applyDone").hidden = true; $("applyErr").textContent = "";
+    if ($("applyForm").hidden) return;
+    const pre = {};
+    for (const [k, v] of pairs) if (v) (pre[k] = pre[k] || []).push(String(v));
+    const fromEntry = { company: E && E.company, person: E && E.person, dept: E && E.dept, email: E && E.email, tel: E && E.tel, jugyoin: E && E.jugyoin };
+    let sec = "", html = "";
+    applyItems.forEach((it, i) => {
+      if (it.sec !== sec){ sec = it.sec; html += `<h4 class="ap-sec">${esc(sec)}</h4>`; }
+      let vals = pre[it.entry] || [];
+      if (!vals.length && fromEntry[it.key]) vals = [fromEntry[it.key]];
+      if (it.key === "gyoshu" && !vals.length && gyoshu && gyoshu !== "その他") vals = [gyoshu];
+      const id = "ap" + i, req = it.req ? `<span class="req" aria-label="必須">*</span>` : "";
+      if (it.type === "radio" || it.type === "checkbox"){
+        const known = vals.filter(v => it.options.includes(v)), extra = vals.filter(v => !it.options.includes(v));
+        const opts = it.options.map((o, k) => `<label><input type="${it.type}" name="${id}" value="${esc(o)}"${known.includes(o) ? " checked" : ""}>${esc(o)}</label>`).join("") +
+          (it.other ? `<label><input type="${it.type}" name="${id}" value="__other_option__"${extra.length ? " checked" : ""}>その他</label>` : "");
+        html += `<div class="fld" data-i="${i}"><span class="lbl" id="${id}l">${esc(it.label)}${req}</span><div class="chips" role="${it.type === "radio" ? "radiogroup" : "group"}" aria-labelledby="${id}l">${opts}</div>` +
+          (it.other ? `<input type="text" class="other-text" id="${id}o" aria-label="${esc(it.label)}（その他）" placeholder="その他の内容" value="${esc(extra.join("、"))}"${extra.length ? "" : " hidden"}>` : "") + `</div>`;
+      } else {
+        const v = esc(vals.join(it.type === "textarea" ? "\n" : "、"));
+        const ac = it.ac ? ` autocomplete="${KIOSK ? "off" : it.ac}"` : "";
+        html += `<div class="fld" data-i="${i}"><label for="${id}">${esc(it.label)}${req}</label>` +
+          (it.type === "textarea" ? `<textarea id="${id}" rows="${it.rows || 3}">${v}</textarea>` : `<input type="${it.type === "email" ? "email" : it.type === "tel" ? "tel" : "text"}" id="${id}" value="${v}"${ac}>`) + `</div>`;
+      }
+    });
+    $("applyFields").innerHTML = html;
+  }
+  $("applyFields").addEventListener("change", e => {
+    const f = e.target.closest(".fld"); if (!f) return;
+    const o = f.querySelector(".other-text"); if (!o) return;
+    const on = !!f.querySelector('input[value="__other_option__"]:checked');
+    o.hidden = !on; if (on && e.target.value === "__other_option__") o.focus();
+  });
+  function readApply(){
+    const out = [], bad = [];
+    applyItems.forEach((it, i) => {
+      const f = $("applyFields").querySelector(`.fld[data-i="${i}"]`);
+      if (it.type === "radio" || it.type === "checkbox"){
+        const ch = [...f.querySelectorAll("input:checked")].map(x => x.value);
+        const ot = f.querySelector(".other-text"), otv = ot ? ot.value.trim() : "";
+        const ok = ch.length && !(ch.includes("__other_option__") && !otv);
+        f.querySelector(".chips").setAttribute("aria-invalid", String(it.req && !ok));
+        if (it.req && !ok) bad.push(it.label);
+        ch.forEach(v => out.push([it.entry, v]));
+        if (ch.includes("__other_option__")) out.push([it.entry + ".other_option_response", otv]);
+      } else {
+        const el = f.querySelector("input,textarea"), v = el.value.trim();
+        const wrong = (it.req && !v) || (it.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.setAttribute("aria-invalid", String(!!wrong));
+        if (wrong) bad.push(it.label);
+        if (v) out.push([it.entry, v]);
+      }
+    });
+    return { out, bad };
+  }
+  $("applyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const K = D.forms.kadai, { out, bad } = readApply();
+    if (bad.length){
+      $("applyErr").textContent = "次の項目をご確認ください：" + bad.join("、");
+      $("applyFields").querySelector('[aria-invalid="true"]')?.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (!confirm("この内容で課題を応募します。よろしいですか？")) return;
+    const body = new URLSearchParams();
+    out.forEach(([k, v]) => body.append(k, v));
+    body.append(K.route, K.routeKadai);
+    body.append("pageHistory", K.submit.pageHistory); body.append("fvv", "1");
+    $("applyOk").disabled = true; $("applyErr").textContent = "送信しています…";
+    try {
+      // Googleフォームは返事を読めないため、届いたかどうかは通信ができたかで判断する
+      await fetch(K.submit.action, { method: "POST", mode: "no-cors", body });
+      $("applyForm").hidden = true; $("applyDone").hidden = false; $("applyDone").focus();
+    } catch (err){
+      $("applyErr").textContent = "送信できませんでした。通信状況をご確認のうえ、もう一度お試しください（「課題応募フォームを開く」からも応募できます）。";
+    } finally { $("applyOk").disabled = false; }
+  });
+
   // スプレッドシートの1行（列名：値）。列が足りなければ記録側で右に追加する
   function sheetRow({ id, M, S, gyoshu, jugyoin, P, title, effects }){
     const E = state.entry;
@@ -1626,7 +1814,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   if (KIOSK) document.body.classList.add("kiosk");
   else {   // HP掲載など（通常表示）：QRコードではなく、ボタンでフォーム・提案ページを直接開く
     document.body.classList.add("web");
-    $("ctaText").textContent = "下の「課題応募フォームを開く」から、上の「HP掲載イメージ」の内容を入力した状態で課題応募フォームが開きます（新しいタブで開きます）。会社名・ご連絡先などをご入力のうえ送信してください。";
+    $("ctaText").textContent = "下の「HP掲載イメージ」を確認し、その下の入力欄から、このページでそのまま応募できます。Googleフォームで入力したい場合は「Googleフォームで入力する」から開けます（診断の内容が入った状態で、新しいタブで開きます）。";
   }
   if (KIOSK){
     let t; const arm = () => { clearTimeout(t); t = setTimeout(() => { if ($("s-start").hidden) reset(); }, IDLE_SEC * 1000); };
