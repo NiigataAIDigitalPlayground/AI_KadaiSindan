@@ -110,6 +110,23 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 
 /* 課題の整理 */
 .result-back{display:inline-block;margin:0 0 16px;font-size:15px}
+.ans-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px;font-size:14px;color:var(--ink-2)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:14px}
+.kiosk .ans-export{display:none}
+#printArea{display:none}
+@media print{
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;font-family:"Hiragino Sans","Yu Gothic",sans-serif;color:#000;font-size:10.5pt;line-height:1.6}
+  #printArea h1{font-size:18pt;margin:0 0 4pt}
+  #printArea h2{font-size:12.5pt;margin:16pt 0 6pt;padding-bottom:2pt;border-bottom:1.5pt solid #1F3A5F}
+  #printArea .meta{color:#444;margin:0 0 10pt}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea th,#printArea td{border:0.75pt solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
+  #printArea thead th{background:#1F3A5F;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea tr.sec th{background:#E3EEFA;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea tr{break-inside:avoid}
+  @page{margin:16mm 14mm}
+}
 .answers{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);padding:18px 28px;margin:0 0 40px}
 .answers summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .entry .entry-ans{margin:0 0 24px;padding:14px 22px}
@@ -385,6 +402,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 </style>
 </head>
 <body>
+<div id="printArea" aria-hidden="true"></div>
 <header class="bar">
   <div class="site"><strong>AI活用 課題診断</strong>NIIGATA AI Digital Playground</div>
   <div class="bar-acts">
@@ -487,6 +505,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     <details class="answers" id="rAnswers" open>
       <summary>回答した内容</summary>
       <table class="ans-table"><thead><tr><th scope="col" class="no">No.</th><th scope="col">質問</th><th scope="col">回答</th></tr></thead><tbody id="rAnsList"></tbody></table>
+      <div class="ans-export">
+        <span>回答と診断結果を書き出す：</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="exportDocx">Wordで保存（.docx）</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="exportPrint">印刷・PDFで保存</button>
+      </div>
     </details>
 
     <div class="section props">
@@ -646,8 +669,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   </div>
 </dialog>
 
-<script src="data.js"></script>
-<script src="qrcode.js"></script>
+<script src="data.js?v=202612021659"></script>
+<script src="qrcode.js?v=202612021659"></script>
 <script>
 (() => {
   const D = window.SHINDAN_DATA;
@@ -1069,6 +1092,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     $("ctaKadai").href = safeFormUrl(F.url, linkPairs, F.content);
     renderAnswers();
     renderApply(linkPairs, { E, gyoshu });
+    lastReport = { date: stamp().slice(0, 10), main: M.name, sub: S ? S.name : "", title: P ? P.title : "", summary: P ? P.summary : "",
+                   answers: answerRows(),
+                   get props(){ return shownProps.slice(0, 3).map(p => ({ id: p.id, title: p.title, company: p.company, url: p.url })); } };   // おすすめはこのあとで決まるため、書き出すときに読む
     // QR版：HPに載る項目（タイトル・概要・AI開発者へのメッセージ・導入済みのAI）を優先して入れ、
     // 余裕があれば期待する効果・ありたい姿も入れる（入りきらない項目は後ろから省く）
     const qrKeep = [...base, [F.route, F.routeKadai], [F.title, title]];
@@ -1182,6 +1208,87 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     show("s-result");
     $("rName").focus({preventScroll:true});
   }
+  // 回答した内容の行：[区切り, 質問, 回答]
+  function answerRows(){
+    const out = []; let sec = "";
+    const secOf = (q) => q.role === "specific" ? "具体的な課題" : q.kind === "基本情報" ? "御社について" : "御社全体の課題";
+    for (const qi of BASIC) out.push([secOf(D.questions[qi]), D.questions[qi].text, D.questions[qi].options[state.answers[qi]]?.label || "未回答"]);
+    deepQs().forEach((q, j) => out.push(["具体的な課題", q.text, q.options[state.deep[j]]?.label || "未回答"]));
+    for (const qi of TAIL) out.push(["導入の進め方", D.questions[qi].text, D.questions[qi].options[state.answers[qi]]?.label || "未回答"]);
+    return out;
+  }
+
+  /* ---------- 回答と診断結果の書き出し（Word・印刷/PDF） ---------- */
+  let lastReport = null;
+  // Word（.docx）：最小限の構成（本文・表）を、このページの中でZIPにまとめる
+  const xmlEsc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function docxBlob(R){
+    const run = (t, o = {}) => `<w:r><w:rPr><w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>${o.b ? "<w:b/>" : ""}${o.color ? `<w:color w:val="${o.color}"/>` : ""}<w:sz w:val="${o.sz || 21}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r>`;
+    const para = (t, o = {}) => String(t).split("\n").map(line => `<w:p><w:pPr><w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 80}"/>${o.border ? '<w:pBdr><w:bottom w:val="single" w:sz="10" w:space="2" w:color="1F3A5F"/></w:pBdr>' : ""}</w:pPr>${run(line, o)}</w:p>`).join("");
+    const cell = (t, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ""}${o.span ? `<w:gridSpan w:val="${o.span}"/>` : ""}</w:tcPr>${para(t, { ...o, after: 0 })}</w:tc>`;
+    const B = '<w:top w:val="single" w:sz="4" w:color="999999"/><w:left w:val="single" w:sz="4" w:color="999999"/><w:bottom w:val="single" w:sz="4" w:color="999999"/><w:right w:val="single" w:sz="4" w:color="999999"/><w:insideH w:val="single" w:sz="4" w:color="999999"/><w:insideV w:val="single" w:sz="4" w:color="999999"/>';
+    const W = [700, 4300, 4600];
+    let rows = `<w:tr>${cell("No.", W[0], { b: 1, fill: "1F3A5F", color: "FFFFFF" })}${cell("質問", W[1], { b: 1, fill: "1F3A5F", color: "FFFFFF" })}${cell("回答", W[2], { b: 1, fill: "1F3A5F", color: "FFFFFF" })}</w:tr>`;
+    let sec = "";
+    R.answers.forEach(([g, q, a], k) => {
+      if (g !== sec){ sec = g; rows += `<w:tr>${cell(g, W[0] + W[1] + W[2], { b: 1, fill: "E3EEFA", span: 3, sz: 19 })}</w:tr>`; }
+      rows += `<w:tr>${cell(String(k + 1), W[0])}${cell(q, W[1], { color: "444444" })}${cell(a, W[2], { b: 1 })}</w:tr>`;
+    });
+    const table = `<w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:tblBorders>${B}</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rows}</w:tbl>`;
+    const h2 = (t) => para(t, { b: 1, sz: 26, before: 280, after: 120, border: 1 });
+    let body = para("AI活用 課題診断　診断結果と回答", { b: 1, sz: 34, after: 60 }) +
+      para(`NIIGATA AI Digital Playground　診断日：${R.date}`, { color: "555555", after: 200 }) +
+      h2("診断結果") + para(R.main, { b: 1, sz: 24 }) + (R.sub ? para(`あわせて「${R.sub}」の傾向も見られます。`) : "");
+    if (R.title) body += h2("回答から整理した課題") + para(R.title, { b: 1 }) + para(R.summary);
+    body += h2("回答した内容") + table;
+    if (R.props.length) body += h2("おすすめのAIソリューション（上位3件）") + R.props.map((p, k) => para(`${k + 1}. ${p.title}`, { b: 1, after: 0 }) + para(`${p.company}（${p.id}）${p.url ? "　" + p.url : ""}`, { color: "555555" })).join("");
+    body += para("このドキュメントは、AI活用 課題診断の回答をもとに自動で作成しました。", { color: "777777", sz: 18, before: 240 });
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const files = [
+      ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+      ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ["word/document.xml", doc],
+    ];
+    return new Blob([zipStore(files)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  // 圧縮しないZIP（.docx の入れ物）
+  const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (u) => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files){
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+    for (const [name, text] of files){
+      const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+      const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0)];
+      const local = new Uint8Array([...u32(0x04034b50), ...common, ...nb]);
+      parts.push(local, data);
+      central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off), ...nb]));
+      off += local.length + data.length;
+    }
+    const csize = central.reduce((a, c) => a + c.length, 0);
+    const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(csize), ...u32(off), ...u16(0)]);
+    return new Blob([...parts, ...central, end]);
+  }
+  $("exportDocx").addEventListener("click", () => {
+    if (!lastReport) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(docxBlob(lastReport));
+    a.download = `AI課題診断_回答_${lastReport.date}.docx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+  $("exportPrint").addEventListener("click", () => {
+    if (!lastReport) return;
+    const R = lastReport; let sec = "";
+    $("printArea").innerHTML = `<h1>AI活用 課題診断　診断結果と回答</h1><p class="meta">NIIGATA AI Digital Playground　診断日：${esc(R.date)}</p>` +
+      `<h2>診断結果</h2><p><strong>${esc(R.main)}</strong>${R.sub ? `<br>あわせて「${esc(R.sub)}」の傾向も見られます。` : ""}</p>` +
+      (R.title ? `<h2>回答から整理した課題</h2><p><strong>${esc(R.title)}</strong><br>${esc(R.summary)}</p>` : "") +
+      `<h2>回答した内容</h2><table><thead><tr><th>No.</th><th>質問</th><th>回答</th></tr></thead><tbody>` +
+      R.answers.map(([g, q, a], k) => (g !== sec ? `<tr class="sec"><th colspan="3">${esc(sec = g)}</th></tr>` : "") + `<tr><td>${k + 1}</td><td>${esc(q)}</td><td><strong>${esc(a)}</strong></td></tr>`).join("") + `</tbody></table>` +
+      (R.props.length ? `<h2>おすすめのAIソリューション（上位3件）</h2>` + R.props.map((p, k) => `<p><strong>${k + 1}. ${esc(p.title)}</strong><br>${esc(p.company)}（${esc(p.id)}）${p.url ? "　" + esc(p.url) : ""}</p>`).join("") : "");
+    print();
+  });
+
   // 回答した内容（共通の質問 → 深掘り質問の順）
   function renderAnswers(target = "rAnsList"){
     // [区切り, 質問, 選んだ選択肢]：区切りは質問の見出し（御社について／全体の課題／具体的な課題）にそろえる
