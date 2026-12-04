@@ -75,6 +75,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .options.grouped .og-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .options.grouped .opt{min-height:56px;padding:12px 16px;font-size:16px;line-height:1.5}
 .options.grouped .opt.other{border-style:dashed}
+.q-other{margin:18px 0 0;padding:18px 20px;border:2px solid var(--ink);border-radius:var(--radius-s);background:var(--white)}
+.q-other label{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
+.q-other textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;padding:10px 14px;border:2px solid var(--line);border-radius:10px;resize:vertical}
+.q-other textarea:focus{outline:none;border-color:var(--sky)}
+.q-other-acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink-2)}
 .opt .key{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky-pale);
   font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:var(--sky-pale)}
@@ -435,6 +440,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     <p class="q-kind" id="qKind"></p>
     <h1 class="q-text" id="qText" tabindex="-1"></h1>
     <div class="options" id="qOptions" role="group"></div>
+      <div class="q-other" id="qOther" hidden>
+        <label for="qOtherText">差し支えなければ、具体的な内容や理由を教えてください（任意）</label>
+        <textarea id="qOtherText" rows="2" maxlength="200" placeholder="例：建設現場の安全確認に毎日時間がかかっている"></textarea>
+        <div class="q-other-acts"><button class="btn btn-primary" type="button" id="qOtherNext">次へ</button><span>書かずに進むこともできます</span></div>
+      </div>
     <div class="q-nav">
       <button class="link-btn" id="backBtn">前の質問へ戻る</button>
       <span class="hint" id="qHint">キーボードの数字キーでも選択できます</span>
@@ -669,8 +679,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   </div>
 </dialog>
 
-<script src="data.js?v=202612021659"></script>
-<script src="qrcode.js?v=202612021659"></script>
+<script src="data.js?v=202612041255"></script>
+<script src="qrcode.js?v=202612041255"></script>
 <script>
 (() => {
   const D = window.SHINDAN_DATA;
@@ -696,7 +706,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 
   // answers[qi] = 共通の質問（D.questions）で選んだ選択肢の番号、deep[j] = 深掘り質問で選んだ選択肢の番号
   // 質問の順番：基本の質問（基本情報・基本）→ 深掘り質問（判定した区分の3問）→ 具体の共通の質問（区分「具体…」）
-  const state = { i: 0, answers: [], deepFor: null, deep: [], entry: null };
+  const state = { i: 0, answers: [], deepFor: null, deep: [], entry: null, other: {} };
   const QIDX = D.questions.map((_, qi) => qi);
   const BASIC = QIDX.filter(qi => !String(D.questions[qi].kind).startsWith("具体"));
   const TAIL = QIDX.filter(qi => String(D.questions[qi].kind).startsWith("具体"));
@@ -710,6 +720,10 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const qAt = (i) => { const t = stepAt(i); return t.qi !== undefined ? D.questions[t.qi] : deepQs()[t.dj]; };
   const ansAt = (i) => { const t = stepAt(i); return t.qi !== undefined ? state.answers[t.qi] : state.deep[t.dj]; };
   const qByUse = (use) => D.questions.findIndex(q => q.use === use);
+  // 「その他」に書いた内容（質問は q＋番号、深掘りは d＋番号）
+  const keyAt = (i) => { const t = stepAt(i); return t.qi !== undefined ? "q" + t.qi : "d" + t.dj; };
+  const otherTxt = (key) => String(state.other[key] || "").trim();
+  const withOther = (o, key) => !o ? "" : (o.other && otherTxt(key) ? `${o.label.replace(/（.*）$/, "")}：${otherTxt(key)}` : o.label);
   // 具体的なお悩み（質問7）：深掘りの分野と見出しは、この回答で決める
   const SPEC_QI = QIDX.find(qi => D.questions[qi].role === "specific");
   const specificOpt = () => SPEC_QI === undefined ? null : D.questions[SPEC_QI].options[state.answers[SPEC_QI]] || null;
@@ -730,7 +744,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     const t = stepAt(state.i), isDeep = t.dj !== undefined, isTail = !isDeep && TAIL.includes(t.qi);
     const so = specificOpt();
     $("qKind").className = "q-kind" + (isDeep || isTail || q.role === "specific" ? " deep" : "");
-    $("qKind").textContent = isDeep ? (so && !so.other ? `「${so.label}」について、もう少し詳しく伺います` : "御社の課題を整理するため、もう少し詳しく伺います")
+    const soTxt = so && so.other ? otherTxt("q" + SPEC_QI) : "";
+    $("qKind").textContent = isDeep ? (so && !so.other ? `「${so.label}」について、もう少し詳しく伺います` : soTxt ? `「${soTxt}」について、もう少し詳しく伺います` : "御社の課題を整理するため、もう少し詳しく伺います")
       : isTail ? "最後に、AIソリューションの導入について伺います"
       : q.lead || (q.kind === "基本情報" ? "はじめに、御社について教えてください" : "");
     $("qText").textContent = q.text;
@@ -750,20 +765,33 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       box.innerHTML = (q.note ? `<p class="og-note">${esc(q.note)}</p>` : "") + q.options.map(optBtn).join("");
     }
     $("qHint").hidden = q.options.length > 9;
+    showOther(q.options[ansAt(state.i)]);
     $("backBtn").hidden = state.i === 0;
     $("qText").focus({preventScroll:true});
   }
   function choose(k){
-    const t = stepAt(state.i);
+    const t = stepAt(state.i), o = qAt(state.i).options[k];
     if (t.qi !== undefined) state.answers[t.qi] = k; else state.deep[t.dj] = k;
-    for (const b of $("qOptions").children) b.setAttribute("aria-pressed", String(+b.dataset.k === k));
+    for (const b of $("qOptions").querySelectorAll(".opt")) b.setAttribute("aria-pressed", String(+b.dataset.k === k));
+    // 「その他」：内容を書く欄を出し、「次へ」で進む（書かなくてもよい）
+    if (o && o.other){ showOther(o, true); return; }
+    showOther(null);
     setTimeout(next, 220);
   }
+  function showOther(o, focus){
+    const box = $("qOther"), on = !!(o && o.other);
+    box.hidden = !on;
+    if (!on) return;
+    $("qOtherText").value = state.other[keyAt(state.i)] || "";
+    if (focus){ box.scrollIntoView({ block: "nearest" }); $("qOtherText").focus(); }
+  }
+  $("qOtherText").addEventListener("input", e => { state.other[keyAt(state.i)] = e.target.value; });
+  $("qOtherNext").addEventListener("click", () => { state.other[keyAt(state.i)] = $("qOtherText").value; $("qOther").hidden = true; next(); });
   function next(){
     if (state.i === NB - 1){
       // 基本の質問が終わったら主区分を判定し、その区分の深掘り質問へ進む（主区分が変わったら深掘りの回答は消す）
       const { main } = score();
-      if (state.deepFor !== main){ state.deepFor = main; state.deep = []; }
+      if (state.deepFor !== main){ state.deepFor = main; state.deep = []; for (const k of Object.keys(state.other)) if (k[0] === "d") delete state.other[k]; }
     }
     if (state.i < total() - 1){ state.i++; renderQuestion(); }
     else if (ENTRY_ON) showEntry();
@@ -773,6 +801,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   $("backBtn").addEventListener("click", () => { if (state.i > 0){ state.i--; renderQuestion(); } });
   document.addEventListener("keydown", e => {
     if ($("s-question").hidden) return;
+    if (e.target.closest && e.target.closest("textarea, input")) return;   // 「その他」の記入中は数字キー・Backspace で動かさない
     const k = parseInt(e.key, 10), q = qAt(state.i);
     if (k >= 1 && k <= q.options.length && q.options.length <= 9) choose(k - 1);
     if (e.key === "Backspace" && state.i > 0){ e.preventDefault(); state.i--; renderQuestion(); }
@@ -913,7 +942,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   }
   const TIE_ORDER = QIDX.filter(qi => D.questions[qi].tie).sort((a, b) => D.questions[a].tie - D.questions[b].tie);
   const rankOf = (arr, x) => { const i = arr.indexOf(x); return i < 0 ? 99 : i; };
-  const answerOf = (qid) => { const qi = D.questions.findIndex(q => q.id === qid); return qi >= 0 ? D.questions[qi].options[state.answers[qi]]?.label || "" : ""; };
+  const answerOf = (qid) => { const qi = D.questions.findIndex(q => q.id === qid); return qi >= 0 ? withOther(D.questions[qi].options[state.answers[qi]], "q" + qi) : ""; };
   const answerAt = (qi) => qi >= 0 ? D.questions[qi].options[state.answers[qi]]?.label || "" : "";
 
   /* ---------- レーダー図 ---------- */
@@ -964,9 +993,15 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     const qs = deepQs();
     // 深掘りの「その他」：1問目は、質問7で選んだお悩みをそのまま使う
     const so = specificOpt();
-    const resolve = (o) => !o || !o.fromSpecific ? o
-      : { ...o, phrase: so && !so.other ? so.label : `${M.name}に関わる業務`, word: so && !so.other ? so.label : "業務" };
-    const picked = qs.map((q, j) => ({ q, o: resolve(q.options[state.deep[j]]) })).filter(x => x.o);
+    const soTxt = so && so.other ? otherTxt("q" + SPEC_QI) : "";
+    const resolve = (o, j) => {
+      if (!o || !o.other) return o;
+      const txt = otherTxt("d" + j);   // 「その他」に書いた内容があれば、それを使う
+      if (!o.fromSpecific) return txt ? { ...o, phrase: txt } : o;
+      const base = txt || (so && !so.other ? so.label : soTxt);
+      return { ...o, phrase: base || `${M.name}に関わる業務`, word: base || "業務" };
+    };
+    const picked = qs.map((q, j) => ({ q, o: resolve(q.options[state.deep[j]], j) })).filter(x => x.o);
     if (!picked.length) return null;
     const title = (picked.length === qs.length && fillTpl(M.titleTpl, picked)) || picked.find(x => x.o.title)?.o.title || "";
     const summary = picked.length === qs.length ? fillTpl(M.summaryTpl, picked) : "";
@@ -1188,7 +1223,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       scores: Object.fromEntries(Object.entries(norm).map(([k, v]) => [k, Math.round(v * 100) / 100])),
       answers: [
         ...BASIC.map(qi => ({ id: D.questions[qi].id, q: D.questions[qi].text, a: answerAt(qi) })),
-        ...deepQs().map((q, j) => ({ id: q.id, item: q.item, q: q.text, a: q.options[state.deep[j]]?.label || "" })),
+        ...deepQs().map((q, j) => ({ id: q.id, item: q.item, q: q.text, a: withOther(q.options[state.deep[j]], "d" + j) })),
         ...TAIL.map(qi => ({ id: D.questions[qi].id, q: D.questions[qi].text, a: answerAt(qi) })),
       ],
       hp: { cat: P ? P.cat : "", title, summary: P ? P.summary : "", message: P ? P.message : pubOf(MSG),
@@ -1212,9 +1247,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   function answerRows(){
     const out = []; let sec = "";
     const secOf = (q) => q.role === "specific" ? "具体的な課題" : q.kind === "基本情報" ? "御社について" : "御社全体の課題";
-    for (const qi of BASIC) out.push([secOf(D.questions[qi]), D.questions[qi].text, D.questions[qi].options[state.answers[qi]]?.label || "未回答"]);
-    deepQs().forEach((q, j) => out.push(["具体的な課題", q.text, q.options[state.deep[j]]?.label || "未回答"]));
-    for (const qi of TAIL) out.push(["導入の進め方", D.questions[qi].text, D.questions[qi].options[state.answers[qi]]?.label || "未回答"]);
+    for (const qi of BASIC) out.push([secOf(D.questions[qi]), D.questions[qi].text, withOther(D.questions[qi].options[state.answers[qi]], "q" + qi) || "未回答"]);
+    deepQs().forEach((q, j) => out.push(["具体的な課題", q.text, withOther(q.options[state.deep[j]], "d" + j) || "未回答"]));
+    for (const qi of TAIL) out.push(["導入の進め方", D.questions[qi].text, withOther(D.questions[qi].options[state.answers[qi]], "q" + qi) || "未回答"]);
     return out;
   }
 
@@ -1294,12 +1329,12 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     // [区切り, 質問, 選んだ選択肢]：区切りは質問の見出し（御社について／全体の課題／具体的な課題）にそろえる
     const rows = [];
     const secOf = (q) => q.role === "specific" ? "具体的な課題" : q.kind === "基本情報" ? "御社について" : "御社全体の課題";
-    for (const qi of BASIC) rows.push([secOf(D.questions[qi]), D.questions[qi].text, D.questions[qi].options[state.answers[qi]]]);
-    deepQs().forEach((q, j) => rows.push(["具体的な課題", q.text, q.options[state.deep[j]]]));
-    for (const qi of TAIL) rows.push(["導入の進め方", D.questions[qi].text, D.questions[qi].options[state.answers[qi]]]);
+    for (const qi of BASIC) rows.push([secOf(D.questions[qi]), D.questions[qi].text, D.questions[qi].options[state.answers[qi]], "q" + qi]);
+    deepQs().forEach((q, j) => rows.push(["具体的な課題", q.text, q.options[state.deep[j]], "d" + j]));
+    for (const qi of TAIL) rows.push(["導入の進め方", D.questions[qi].text, D.questions[qi].options[state.answers[qi]], "q" + qi]);
     let sec = "";
-    $(target).innerHTML = rows.map(([g, q, o], k) => (g !== sec ? `<tr class="sec"><th colspan="3" scope="rowgroup">${esc(sec = g)}</th></tr>` : "") +
-      `<tr><td class="no">${k + 1}</td><td class="q">${esc(q)}</td><td class="a${o && o.other ? " other" : ""}">${esc(o ? o.label : "未回答")}</td></tr>`).join("");
+    $(target).innerHTML = rows.map(([g, q, o, key], k) => (g !== sec ? `<tr class="sec"><th colspan="3" scope="rowgroup">${esc(sec = g)}</th></tr>` : "") +
+      `<tr><td class="no">${k + 1}</td><td class="q">${esc(q)}</td><td class="a${o && o.other && !otherTxt(key) ? " other" : ""}">${esc(o ? withOther(o, key) : "未回答")}</td></tr>`).join("");
   }
 
   /* ---------- 結果画面からそのまま課題応募 ---------- */
@@ -1395,9 +1430,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       "従業員数": jugyoin, "業種": gyoshu, "記録への同意": "同意する",
       "診断結果": M.name, "副区分": S ? S.name : "",
     };
-    BASIC.forEach(qi => { if (D.questions[qi].use !== "業種") row[D.questions[qi].text] = answerAt(qi); });
-    deepQs().forEach((q, j) => { row[`深掘り${j + 1}`] = `${q.item}：${q.options[state.deep[j]]?.label || ""}`; });
-    TAIL.forEach(qi => { row[D.questions[qi].text] = answerAt(qi); });
+    BASIC.forEach(qi => { if (D.questions[qi].use !== "業種") row[D.questions[qi].text] = withOther(D.questions[qi].options[state.answers[qi]], "q" + qi); });
+    deepQs().forEach((q, j) => { row[`深掘り${j + 1}`] = `${q.item}：${withOther(q.options[state.deep[j]], "d" + j)}`; });
+    TAIL.forEach(qi => { row[D.questions[qi].text] = withOther(D.questions[qi].options[state.answers[qi]], "q" + qi); });
     row["課題タイトル"] = title; row["課題の概要"] = P ? P.summary : ""; row["期待する効果"] = effects.join("、");
     for (let k = 0; k < 3; k++){ const p = shownProps[k]; row[`おすすめ提案${k + 1}`] = p ? `${p.id} ${p.title}` : ""; }
     row["掲載データ"] = liveAt ? `HP ${liveAt.slice(0, 16)}` : D.generated;
@@ -1901,7 +1936,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const dataNoteText = () => liveAt ? `掲載データ：HPから取得（${liveAt.slice(0, 16)}）` : `掲載データ：${D.generated} 時点`;
 
   /* ---------- 開始・リセット ---------- */
-  function clearState(){ state.i = 0; state.answers = []; state.deepFor = null; state.deep = []; state.entry = null; clearEntryForm(); }
+  function clearState(){ state.i = 0; state.answers = []; state.deepFor = null; state.deep = []; state.entry = null; state.other = {}; clearEntryForm(); }
   function reset(){ closeQrDialog(); clearState(); unlocked = false; afterUnlock = null; show("s-start"); refreshLive(); flushOutbox(); }
   $("startBtn").addEventListener("click", () => { clearState(); renderQuestion(); show("s-question"); $("qText").focus(); });
   $("restartBtn").addEventListener("click", reset);
