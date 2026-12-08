@@ -163,6 +163,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .apply .chips input{accent-color:var(--ink)}
 .apply .chips[aria-invalid=true] label{border-color:var(--pink)}
 .apply .other-text{margin-top:8px}
+.apply .hint{margin:-2px 0 8px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.apply .fld.self textarea{background:#fffdf3}
+.apply textarea::placeholder{color:#9aa3ad}
 .apply .err{color:var(--pink);font-weight:700;min-height:1.5em;margin:8px 0 0}
 .apply .acts{margin-top:12px}
 .apply .note{font-size:13px;color:var(--ink-2);margin:12px 0 0}
@@ -562,7 +565,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 
     <form class="apply" id="applyForm" novalidate>
       <h3>このページから、そのまま課題を応募する</h3>
-      <p class="lead" id="applyLead">診断から作った課題の内容と、入力いただいた会社情報が入っています。内容を確認・修正し、残りの項目を入力して送信してください。送信後、事務局が内容を確認し、HPに掲載します。</p>
+      <p class="lead" id="applyLead">診断から作った課題のタイトルなどと、入力いただいた会社情報が入っています。「課題の内容」と「AI開発者へのメッセージ」はご自身でご入力ください。内容を確認・修正し、残りの項目を入力して送信してください。送信後、事務局が内容を確認し、HPに掲載します。</p>
       <div id="applyFields"></div>
       <p class="err" id="applyErr" role="alert"></p>
       <div class="acts"><button class="btn btn-primary" type="submit" id="applyOk">この内容で課題を応募する</button></div>
@@ -679,8 +682,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   </div>
 </dialog>
 
-<script src="data.js?v=202612041304"></script>
-<script src="qrcode.js?v=202612041304"></script>
+<script src="data.js?v=202612081417"></script>
+<script src="qrcode.js?v=202612081417"></script>
 <script>
 (() => {
   const D = window.SHINDAN_DATA;
@@ -1091,11 +1094,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
         row("従業員数", jugyoin || "（下の入力欄でご入力ください）", jugyoin ? "" : "todo") +
         row("既に導入済みのAI技術やツール", P.tools) +
         row("具体的なイメージ", P.image, "pre") +
-        row("AI開発者へのメッセージ", P.message) +
+        row("AI開発者へのメッセージ", "（下の入力欄で、ご自身の言葉でご入力ください）", "todo") +
         row("会社所在地・事業内容", "（下の入力欄でご入力ください）", "todo");
       $("sNote").textContent = KIOSK
-        ? "この内容は、下のQRコードから開く課題応募フォームに入力されます。事務局で内容を確認・調整のうえ、HPに掲載します。"
-        : "この内容は、下の入力欄に下書きとして入っています。事務局で内容を確認・調整のうえ、HPに掲載します。";
+        ? "課題のタイトルなどは、下のQRコードから開く課題応募フォームに入力されます。「課題の内容」と「AI開発者へのメッセージ」は、フォームでご自身の言葉でご入力ください。事務局で内容を確認・調整のうえ、HPに掲載します。"
+        : "課題のタイトルなどは、下の入力欄に下書きとして入っています。「課題の内容」と「AI開発者へのメッセージ」は、上の内容を参考に、ご自身の言葉でご入力ください。事務局で内容を確認・調整のうえ、HPに掲載します。";
     }
 
     // 課題応募フォーム
@@ -1121,10 +1124,10 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       if (KIOSK) sb.textContent = "事務局にスマホで相談する";
     }
     const goal = P ? P.image : answerAt(TIE_ORDER[0] ?? -1);
-    const extra = [[F.goal, goal], [F.tools, P ? P.tools : pubOf(TOOLS)], [F.message, P ? P.message : pubOf(MSG)]];
+    const extra = [[F.goal, goal], [F.tools, P ? P.tools : pubOf(TOOLS)]];   // 課題の内容・AI開発者へのメッセージは本人が入力する
     const linkPairs = [...base, [F.route, F.routeKadai],
-      [F.title, title], [F.content, `${detail}\n\n${answerSummary()}`], ...effects.map(e => [F.effects, e]), ...extra];
-    $("ctaKadai").href = safeFormUrl(F.url, linkPairs, F.content);
+      [F.title, title], ...effects.map(e => [F.effects, e]), ...extra];
+    $("ctaKadai").href = safeFormUrl(F.url, linkPairs);
     renderAnswers();
     renderApply(linkPairs, { E, gyoshu });
     lastReport = { date: stamp().slice(0, 10), main: M.name, sub: S ? S.name : "", title: P ? P.title : "", summary: P ? P.summary : "",
@@ -1133,7 +1136,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     // QR版：HPに載る項目（タイトル・概要・AI開発者へのメッセージ・導入済みのAI）を優先して入れ、
     // 余裕があれば期待する効果・ありたい姿も入れる（入りきらない項目は後ろから省く）
     const qrKeep = [...base, [F.route, F.routeKadai], [F.title, title]];
-    const qrOpt = [[F.content, P ? P.summary : resultText], [F.message, P ? P.message : pubOf(MSG)], [F.tools, P ? P.tools : pubOf(TOOLS)],
+    const qrOpt = [[F.tools, P ? P.tools : pubOf(TOOLS)],
        ...effects.map(e => [F.effects, e]), [F.goal, (P && P.goal) || goal]];
     const qrPairs = fitPairs(F.url, qrKeep, qrOpt, KADAI_QR_MAX);
     drawQr($("qrKadai"), compactFormUrl(F.url, qrPairs));
@@ -1350,7 +1353,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     let sec = "", html = "";
     applyItems.forEach((it, i) => {
       if (it.sec !== sec){ sec = it.sec; html += `<h4 class="ap-sec">${esc(sec)}</h4>`; }
-      let vals = pre[it.entry] || [];
+      let vals = it.self ? [] : (pre[it.entry] || []);   // self：本人が入力する項目（下書きを入れない）
       if (!vals.length && fromEntry[it.key]) vals = [fromEntry[it.key]];
       if (it.key === "gyoshu" && !vals.length && gyoshu && gyoshu !== "その他") vals = [gyoshu];
       const id = "ap" + i, req = it.req ? `<span class="req" aria-label="必須">*</span>` : "";
@@ -1363,8 +1366,9 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       } else {
         const v = esc(vals.join(it.type === "textarea" ? "\n" : "、"));
         const ac = it.ac ? ` autocomplete="${KIOSK ? "off" : it.ac}"` : "";
-        html += `<div class="fld" data-i="${i}"><label for="${id}">${esc(it.label)}${req}</label>` +
-          (it.type === "textarea" ? `<textarea id="${id}" rows="${it.rows || 3}">${v}</textarea>` : `<input type="${it.type === "email" ? "email" : it.type === "tel" ? "tel" : "text"}" id="${id}" value="${v}"${ac}>`) + `</div>`;
+        const hint = it.hint ? `<p class="hint" id="${id}h">${esc(it.hint)}</p>` : "", ph = it.ph ? ` placeholder="${esc(it.ph)}"` : "", dby = it.hint ? ` aria-describedby="${id}h"` : "";
+        html += `<div class="fld${it.self ? " self" : ""}" data-i="${i}"><label for="${id}">${esc(it.label)}${req}</label>${hint}` +
+          (it.type === "textarea" ? `<textarea id="${id}" rows="${it.rows || 3}"${ph}${dby}>${v}</textarea>` : `<input type="${it.type === "email" ? "email" : it.type === "tel" ? "tel" : "text"}" id="${id}" value="${v}"${ac}>`) + `</div>`;
       }
     });
     $("applyFields").innerHTML = html;
@@ -1451,6 +1455,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     });
   }
   const ST = { ok: "診断から入力", drop: "QRに入りきらないため、フォームでご入力ください", todo: "フォームでご入力ください", opt: "任意" };
+  // 課題の内容・AI開発者へのメッセージは、診断から入れずに本人が入力する
   function renderFormMap(el, rows){
     let html = "", sec = null;
     for (const r of rows){
