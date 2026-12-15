@@ -689,8 +689,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   </div>
 </dialog>
 
-<script src="data.js?v=202612151430"></script>
-<script src="qrcode.js?v=202612151430"></script>
+<script src="data.js?v=202612151455"></script>
+<script src="qrcode.js?v=202612151455"></script>
 <script>
 (() => {
   const D = window.SHINDAN_DATA;
@@ -831,7 +831,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     $("entryPurpose").innerHTML = `ご入力いただいた会社情報と、診断の回答・結果は、${org}が記録し、課題の応募・AI開発者とのマッチング・説明会などのご案内に利用します。` +
       (pv ? (KIOSK ? `個人情報の取り扱いは、プライバシーポリシー（${esc(pv.replace(/^https?:\/\//, ""))}）をご覧ください。`
                    : `個人情報の取り扱いは、<a href="${esc(pv)}" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。`) : "");
-    $("entryConsentText").textContent = "上記に同意し、診断結果の記録を希望します";
+    $("entryConsentText").textContent = "上記に同意します";
   }
   // 会場のPCでは、前の来場者の入力が候補に出ないようにする
   if (KIOSK) for (const id of Object.values(EN)) $(id).setAttribute("autocomplete", "off");
