@@ -327,7 +327,12 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
 .entry .ch:hover{border-color:var(--sky)}
 .entry .ch-yes strong{color:#B0215A}
 .entry .ch-yes[aria-expanded="true"]{border-color:var(--ink);background:var(--sky-pale)}
-.entry-fields{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.entry-main{margin-top:8px;padding:28px 30px;border:2px solid var(--ink);border-radius:var(--radius-s);background:var(--white)}
+.entry-alt{margin-top:28px;padding:18px 22px;border-radius:12px;background:#F3F5F8;color:var(--ink-2)}
+.entry-alt .alt-h{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+.entry-alt p{margin:0 0 12px;font-size:14px;line-height:1.6}
+.entry-alt .btn-alt{min-height:44px;padding:0 22px;font-size:15px}
+.entry .entry-ans{margin-top:28px}
 .rec-note{font-size:14px;color:var(--ink-2);margin:12px 0 0}
 .rec-note.ng{color:var(--pink)}
 .staff .saved{font-size:13px;color:var(--ink-2);margin:10px 0 0;min-height:1.3em}
@@ -406,7 +411,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   .log-stats{grid-template-columns:1fr}
   .rec > summary{grid-template-columns:1fr 1fr;gap:4px 12px}
   .rec .body dl{grid-template-columns:1fr}
-  .staff .grid,.entry .grid,.entry-choice{grid-template-columns:1fr}
+  .staff .grid,.entry .grid{grid-template-columns:1fr}
+  .entry-main{padding:20px 16px}
   .answers{padding:14px 12px}.ans-table{font-size:13px}.ans-table th,.ans-table td{padding:7px 8px}.ans-table td.q{width:44%}.ans-table .no{width:2.4em}
   .apply{padding:24px 18px}
   .options.grouped .og-grid{grid-template-columns:1fr}
@@ -463,24 +469,10 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   <section class="screen" id="s-entry" hidden>
     <form class="entry" id="entryForm" novalidate>
       <p class="q-kind deep">診断結果を表示する前に</p>
-      <h1 id="entryTitle" tabindex="-1">診断結果を記録して、ご案内を受け取りますか？</h1>
+      <h1 id="entryTitle" tabindex="-1">会社情報を入力して、診断結果をご覧ください</h1>
       <p class="lead" id="entryLead"></p>
-      <details class="answers entry-ans" open>
-        <summary>これまでの質問と回答</summary>
-        <table class="ans-table"><thead><tr><th scope="col" class="no">No.</th><th scope="col">質問</th><th scope="col">回答</th></tr></thead><tbody id="enAnsList"></tbody></table>
-        <p class="ans-note">回答を直す場合は、下の「前の質問へ戻る」から戻れます。</p>
-      </details>
-      <div class="entry-choice" role="group" aria-label="会社情報を入力するかどうか">
-        <button type="button" class="ch ch-yes" id="entryYes" aria-expanded="false" aria-controls="entryFields">
-          <strong>会社情報を入力して結果を見る</strong>
-          <span>結果を記録し、御社に合う提案や課題のご案内を受け取れます。入力した内容は応募フォームにも入ります（入力は1分ほど）</span>
-        </button>
-        <button type="button" class="ch ch-no" id="entrySkip">
-          <strong>入力せずに結果を見る</strong>
-          <span>何も送信されません。このまま結果を表示します</span>
-        </button>
-      </div>
-      <div class="entry-fields" id="entryFields" hidden>
+      <div class="entry-main">
+      <div class="entry-fields" id="entryFields">
       <div class="grid">
         <div><label for="enCompany">会社・団体名<span class="req" aria-label="必須">*</span></label><input id="enCompany" name="company" autocomplete="organization" required maxlength="100"></div>
         <div><label for="enPerson">ご担当者氏名<span class="req" aria-label="必須">*</span></label><input id="enPerson" name="person" autocomplete="name" required maxlength="60"></div>
@@ -495,11 +487,21 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
       </div>
       <p class="err" id="entryErr" role="alert"></p>
       <div class="acts">
-        <button class="btn btn-primary" type="submit" id="entryOk">同意して結果を見る</button>
-        <button class="link-btn" type="button" id="entrySkip2">やっぱり入力せずに結果を見る</button>
+        <button class="btn btn-primary" type="submit" id="entryOk">同意して診断結果を見る</button>
       </div>
       <p class="note">入力した会社名・ご連絡先は、結果画面から開く課題応募フォーム・面談申込フォームにもあらかじめ入力されます。</p>
       </div>
+      </div>
+      <div class="entry-alt">
+        <p class="alt-h">会社情報を入力せずに、結果だけを見ることもできます</p>
+        <p>この場合、診断結果は記録されず、何も送信されません。結果の画面から、課題の応募や面談の申し込みもできます。</p>
+        <button type="button" class="btn btn-secondary btn-alt" id="entrySkip">入力せずに結果を見る</button>
+      </div>
+      <details class="answers entry-ans">
+        <summary>これまでの質問と回答を確認する</summary>
+        <table class="ans-table"><thead><tr><th scope="col" class="no">No.</th><th scope="col">質問</th><th scope="col">回答</th></tr></thead><tbody id="enAnsList"></tbody></table>
+        <p class="ans-note">回答を直す場合は、下の「前の質問へ戻る」から戻れます。</p>
+      </details>
       <div class="q-nav"><button class="link-btn" type="button" id="entryBack">前の質問へ戻る</button></div>
     </form>
   </section>
@@ -687,8 +689,8 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   </div>
 </dialog>
 
-<script src="data.js?v=202612081701"></script>
-<script src="qrcode.js?v=202612081701"></script>
+<script src="data.js?v=202612151430"></script>
+<script src="qrcode.js?v=202612151430"></script>
 <script>
 (() => {
   const D = window.SHINDAN_DATA;
@@ -823,7 +825,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   const EN = { company: "enCompany", person: "enPerson", dept: "enDept", jugyoin: "enJugyoin", email: "enEmail", tel: "enTel" };
   $("enJugyoin").innerHTML = `<option value="">選択してください</option>` +
     ((D.forms.kadai.jugyoinOptions) || []).map(o => `<option>${esc(o)}</option>`).join("");
-  $("entryLead").textContent = "会社名とご連絡先を入力いただくと、診断結果を事務局が記録し、御社に合うAI開発者の提案や、課題の応募・マッチングについてご案内します。入力しなくても、結果はすぐにご覧いただけます。";
+  $("entryLead").textContent = "会社名とご連絡先を入力いただくと、診断結果を事務局が記録し、御社に合うAI開発者の提案や、課題の応募・マッチングについてご案内します。入力した内容は、結果画面の応募フォームにも入ります（入力は1分ほど）。";
   {
     const org = esc(REC.org || "事務局"), pv = REC.privacyUrl;
     $("entryPurpose").innerHTML = `ご入力いただいた会社情報と、診断の回答・結果は、${org}が記録し、課題の応募・AI開発者とのマッチング・説明会などのご案内に利用します。` +
@@ -833,9 +835,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
   }
   // 会場のPCでは、前の来場者の入力が候補に出ないようにする
   if (KIOSK) for (const id of Object.values(EN)) $(id).setAttribute("autocomplete", "off");
-  function openEntryFields(open){
-    $("entryFields").hidden = !open; $("entryYes").setAttribute("aria-expanded", String(open));
-  }
+  function openEntryFields(){}   // 入力欄は最初から表示する（以前は「入力する」を押して開いていた）
   function clearEntryForm(){
     $("entryForm").reset(); $("entryErr").textContent = ""; openEntryFields(false);
     for (const el of $("entryForm").querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
@@ -851,12 +851,11 @@ main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
     if (v.tel && !/^[0-9０-９+＋\-‐－ー()（）\s]{6,}$/.test(v.tel)) bad.push(["tel", "電話番号（数字とハイフンでご入力ください）"]);
     for (const [k, id] of Object.entries(EN)) $(id).setAttribute("aria-invalid", String(bad.some(b => b[0] === k)));
     if (bad.length){ $("entryErr").textContent = "次の項目をご確認ください：" + bad.map(b => b[1]).join("、"); $(EN[bad[0][0]]).focus(); return; }
-    if (!$("enConsent").checked){ $("entryErr").textContent = "記録する場合は、同意の欄にチェックを入れてください（入力せずに見る場合は「やっぱり入力せずに結果を見る」を押してください）。"; $("enConsent").focus(); return; }
+    if (!$("enConsent").checked){ $("entryErr").textContent = "記録する場合は、同意の欄にチェックを入れてください（入力せずに見る場合は、下の「入力せずに結果を見る」を押してください）。"; $("enConsent").focus(); return; }
     state.entry = { ...v, consent: true };
     showResult();
   });
-  $("entryYes").addEventListener("click", () => { openEntryFields(true); $("enCompany").focus(); });
-  for (const id of ["entrySkip", "entrySkip2"]) $(id).addEventListener("click", () => { state.entry = null; showResult(); });
+  for (const id of ["entrySkip"]) $(id).addEventListener("click", () => { state.entry = null; showResult(); });
   $("entryBack").addEventListener("click", () => { state.i = total() - 1; renderQuestion(); show("s-question"); });
   // 診断結果から1つ戻る：会社情報を入力するかの画面（入力した内容はそのまま）。その画面を出していない場合は最後の質問
   function backFromResult(){
